@@ -16,13 +16,13 @@ export type Mahsulot = {
   toifa: Toifa
   nomi: Record<Til, string>
   tavsif: Record<Til, string>
-  rasm?: string // public/rasmlar/ ichiga rasm qo'yib: '/rasmlar/oshxona-1.jpg'
+  rasm?: string // public/rasmlar/ ichiga rasm qo'yib: 'rasmlar/oshxona-1.jpg'
 }
 
 export const mahsulotlar: Mahsulot[] = [
   {
     id: 1,
-    rasm: '/rasmlar/oshxona.jpg',
+    rasm: 'rasmlar/oshxona.jpg',
     toifa: 'Oshxona',
     nomi: { uz: 'Oshxona mebeli', ru: 'Кухонная мебель', en: 'Kitchen furniture' },
     tavsif: {
@@ -33,14 +33,14 @@ export const mahsulotlar: Mahsulot[] = [
   },
   {
     id: 2,
-    rasm: '/rasmlar/yotoqxona.jpg',
+    rasm: 'rasmlar/yotoqxona.jpg',
     toifa: 'Yotoqxona',
     nomi: { uz: 'Yotoqxona to‘plami', ru: 'Спальный гарнитур', en: 'Bedroom set' },
     tavsif: { uz: 'Karavot, tumbalar va komod.', ru: 'Кровать, тумбы и комод.', en: 'Bed, nightstands and dresser.' },
   },
   {
     id: 3,
-    rasm: '/rasmlar/shkaf-kupe.jpg',
+    rasm: 'rasmlar/shkaf-kupe.jpg',
     toifa: 'Yotoqxona',
     nomi: { uz: 'Shkaf-kupe', ru: 'Шкаф-купе', en: 'Sliding wardrobe' },
     tavsif: {
@@ -51,7 +51,7 @@ export const mahsulotlar: Mahsulot[] = [
   },
   {
     id: 4,
-    rasm: '/rasmlar/tv-tumba.jpg',
+    rasm: 'rasmlar/tv-tumba.jpg',
     toifa: 'Mehmonxona',
     nomi: { uz: 'TV tumba va javonlar', ru: 'ТВ-тумба и полки', en: 'TV unit and shelving' },
     tavsif: {
@@ -62,7 +62,7 @@ export const mahsulotlar: Mahsulot[] = [
   },
   {
     id: 5,
-    rasm: '/rasmlar/bolalar.jpg',
+    rasm: 'rasmlar/bolalar.jpg',
     toifa: 'Bolalar xonasi',
     nomi: { uz: 'Bolalar xonasi mebeli', ru: 'Мебель для детской', en: 'Kids’ room furniture' },
     tavsif: {
@@ -73,7 +73,7 @@ export const mahsulotlar: Mahsulot[] = [
   },
   {
     id: 6,
-    rasm: '/rasmlar/dahliz.jpg',
+    rasm: 'rasmlar/dahliz.jpg',
     toifa: 'Dahliz',
     nomi: { uz: 'Dahliz mebeli', ru: 'Мебель для прихожей', en: 'Hallway furniture' },
     tavsif: {
@@ -84,7 +84,7 @@ export const mahsulotlar: Mahsulot[] = [
   },
   {
     id: 7,
-    rasm: '/rasmlar/ofis.jpg',
+    rasm: 'rasmlar/ofis.jpg',
     toifa: 'Ofis',
     nomi: { uz: 'Ofis shkaflari', ru: 'Офисные шкафы', en: 'Office cabinets' },
     tavsif: { uz: 'Hujjat shkaflari va javonlar.', ru: 'Шкафы для документов и стеллажи.', en: 'File cabinets and shelving.' },
