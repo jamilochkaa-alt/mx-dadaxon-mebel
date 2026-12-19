@@ -5,12 +5,12 @@
 @import 'tailwindcss';
 
 @theme {
-  /* 60-30-10: 60% iliq oq, 30% qora, 10% oltin */
-  --color-krem: #f8f6f2;
-  --color-qum: #ece8e0;
-  --color-oltin: #cfa94f;
-  --color-oltin-toq: #7d5f16; /* oq fonda o'qiladigan oltin */
-  --color-toq: #141210;
+  /* 60-30-10: 60% yumshoq oq, 30% to'q zaytun-yashil, 10% terrakota */
+  --color-krem: #f0eee9;
+  --color-qum: #e4e0d6;
+  --color-oltin: #e3a072;
+  --color-oltin-toq: #92461f;
+  --color-toq: #24332b;
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Manrope Variable', system-ui, sans-serif;
 }

@@ -28,8 +28,19 @@ const uz = {
   },
   zakaz: {
     sarlavha: 'Buyurtmaga ham yasaymiz',
-    matn: 'Katalogda yo‘q narsa kerakmi? O‘lchamingiz, rasmingiz yoki g‘oyangizni yuboring, shunga qarab yasab beramiz. Materiallarimiz: laminat, LDSP va akril. Chet el fuqarolariga ham xizmat ko‘rsatamiz.',
+    matn: 'Katalogda yo‘q narsa kerakmi? O‘lchamingiz, rasmingiz yoki g‘oyangizni yuboring, shunga qarab yasab beramiz. Materiallarimiz: LDSP, LMDF va akril. Chet el fuqarolariga ham xizmat ko‘rsatamiz.',
     tugma: 'G‘oyangizni yuboring',
+  },
+  material: {
+    sarlavha: 'Materiallar va uskunalar',
+    royxat: [
+      { nom: 'LDSP', matn: 'Laminatlangan DSP: mustahkam va amaliy material.' },
+      { nom: 'LMDF', matn: 'Laminatlangan MDF: zich va silliq material.' },
+      { nom: 'Akril', matn: 'Yaltiroq, silliq fasadlar uchun.' },
+      { nom: 'PVX kromka', matn: 'Qirralar PVX kromka bilan yopiladi.' },
+    ],
+    uskuna: 'Nemis uskunalari',
+    uskunaMatn: 'Barcha uskunalarimiz Germaniyaniki.',
   },
   jarayon: 'Qanday ishlaymiz',
   qadamlar: [
@@ -91,8 +102,19 @@ const ru: typeof uz = {
   },
   zakaz: {
     sarlavha: 'Изготавливаем и на заказ',
-    matn: 'Нужно то, чего нет в каталоге? Пришлите размеры, фото или идею, и мы сделаем по ним. Наши материалы: ламинат, ЛДСП и акрил. Обслуживаем и иностранных граждан.',
+    matn: 'Нужно то, чего нет в каталоге? Пришлите размеры, фото или идею, и мы сделаем по ним. Наши материалы: ЛДСП, ЛМДФ и акрил. Обслуживаем и иностранных граждан.',
     tugma: 'Прислать идею',
+  },
+  material: {
+    sarlavha: 'Материалы и оборудование',
+    royxat: [
+      { nom: 'ЛДСП', matn: 'Ламинированная ДСП: прочный и практичный материал.' },
+      { nom: 'ЛМДФ', matn: 'Ламинированный МДФ: плотный и гладкий материал.' },
+      { nom: 'Акрил', matn: 'Для глянцевых гладких фасадов.' },
+      { nom: 'Кромка ПВХ', matn: 'Торцы закрываем кромкой ПВХ.' },
+    ],
+    uskuna: 'Немецкое оборудование',
+    uskunaMatn: 'Всё наше оборудование из Германии.',
   },
   jarayon: 'Как мы работаем',
   qadamlar: [
@@ -154,8 +176,19 @@ const en: typeof uz = {
   },
   zakaz: {
     sarlavha: 'We also make to order',
-    matn: 'Need something that isn’t in the catalogue? Send us your measurements, a photo or an idea and we will build it. Our materials are laminate, chipboard (LDSP) and acrylic. We serve foreign citizens too.',
+    matn: 'Need something that isn’t in the catalogue? Send us your measurements, a photo or an idea and we will build it. Our materials are LDSP, LMDF and acrylic. We serve foreign citizens too.',
     tugma: 'Send us your idea',
+  },
+  material: {
+    sarlavha: 'Materials and equipment',
+    royxat: [
+      { nom: 'LDSP', matn: 'Laminated chipboard: a sturdy, practical material.' },
+      { nom: 'LMDF', matn: 'Laminated MDF: a dense, smooth material.' },
+      { nom: 'Acrylic', matn: 'For glossy, smooth fronts.' },
+      { nom: 'PVC edging', matn: 'Edges are sealed with PVC edge banding.' },
+    ],
+    uskuna: 'German equipment',
+    uskunaMatn: 'All our equipment is German.',
   },
   jarayon: 'How we work',
   qadamlar: [

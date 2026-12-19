@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Jarayon from './components/Jarayon'
 import Katalog from './components/Katalog'
+import Material from './components/Material'
 import Muhr from './components/Muhr'
 import Zakaz from './components/Zakaz'
 import { boshlangichTil, matnlar, TilContext } from './i18n'
@@ -29,6 +30,7 @@ export default function App() {
         <Hero />
         <Katalog />
         <Zakaz />
+        <Material />
         <Jarayon />
         <Boglanish />
       </main>
