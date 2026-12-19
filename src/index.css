@@ -1,0 +1,86 @@
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource-variable/manrope';
+@import 'tailwindcss';
+
+@theme {
+  /* 60-30-10: 60% iliq oq, 30% qora, 10% oltin */
+  --color-krem: #f8f6f2;
+  --color-qum: #ece8e0;
+  --color-oltin: #cfa94f;
+  --color-oltin-toq: #7d5f16; /* oq fonda o'qiladigan oltin */
+  --color-toq: #141210;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--color-oltin-toq) var(--color-toq);
+}
+
+body {
+  background: var(--color-krem);
+  color: var(--color-toq);
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+section {
+  scroll-margin-top: 8rem;
+}
+
+@media (min-width: 64rem) {
+  section {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+::selection {
+  background: var(--color-oltin);
+  color: var(--color-toq);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-oltin);
+  outline-offset: 3px;
+}
+
+/* Bosh ekrandagi chizma bir marta chiziladi */
+.chizma-jonli * {
+  stroke-dasharray: 1;
+  animation: chiz 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.muhr-aylana {
+  animation: aylan 18s linear infinite;
+}
+
+@keyframes aylan {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes chiz {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .muhr-aylana,
+  .chizma-jonli * {
+    animation: none;
+  }
+}

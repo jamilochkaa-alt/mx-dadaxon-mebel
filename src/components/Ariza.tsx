@@ -1,0 +1,104 @@
+import { useState, type FormEvent } from 'react'
+import { kontakt } from '../data/site'
+import { useTil } from '../i18n'
+
+const maydon = 'mt-2 w-full rounded-3xl border border-toq/25 bg-white px-4 py-3 outline-none transition focus:border-oltin-toq'
+
+export default function Ariza() {
+  const { t } = useTil()
+  const f = t.forma
+  const [xarita, setXarita] = useState('')
+  const [holat, setHolat] = useState<'' | 'qidirilmoqda' | 'xato'>('')
+  const [havola, setHavola] = useState('')
+
+  function joylashuvniOl() {
+    if (!navigator.geolocation) return setHolat('xato')
+    setHolat('qidirilmoqda')
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setXarita(`https://maps.google.com/?q=${coords.latitude.toFixed(6)},${coords.longitude.toFixed(6)}`)
+        setHolat('')
+      },
+      () => setHolat('xato'),
+      { enableHighAccuracy: true, timeout: 10000 },
+    )
+  }
+
+  function yubor(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const d = new FormData(e.currentTarget)
+    const qiymat = (k: string) => String(d.get(k) ?? '').trim()
+    const matn = [
+      f.xabar,
+      `${f.ism}: ${qiymat('ism')}`,
+      `${f.tel}: ${qiymat('tel')}`,
+      `${f.manzil}: ${qiymat('manzil')}`,
+      xarita && `${f.xarita}: ${xarita}`,
+      `${f.zakaz}: ${qiymat('zakaz')}`,
+    ]
+      .filter(Boolean)
+      .join('\n')
+    // Server yo'q: ariza mijozning Telegramida tayyor xabar bo'lib ochiladi
+    const url = `https://t.me/+${kontakt.telefon.replace(/\D/g, '')}?text=${encodeURIComponent(matn)}`
+    setHavola(url)
+    window.open(url, '_blank', 'noopener')
+  }
+
+  return (
+    <form onSubmit={yubor} onChange={() => setHavola('')} className="mx-auto grid max-w-2xl gap-5 text-left sm:grid-cols-2">
+      <label className="text-sm font-semibold">
+        {f.ism}
+        <input name="ism" required autoComplete="name" maxLength={60} className={maydon} />
+      </label>
+      <label className="text-sm font-semibold">
+        {f.tel}
+        <input
+          name="tel"
+          type="tel"
+          required
+          autoComplete="tel"
+          pattern="[+]?[0-9 \(\)\-]{7,20}"
+          title={f.telXato}
+          className={maydon}
+        />
+      </label>
+      <div className="sm:col-span-2">
+        <label className="text-sm font-semibold">
+          {f.manzil}
+          <input name="manzil" required autoComplete="street-address" maxLength={150} className={maydon} />
+        </label>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <button
+            type="button"
+            onClick={joylashuvniOl}
+            disabled={holat === 'qidirilmoqda'}
+            className="cursor-pointer font-semibold text-oltin-toq underline underline-offset-4 disabled:opacity-60"
+          >
+            {holat === 'qidirilmoqda' ? f.qidirilmoqda : f.joylashuv}
+          </button>
+          <span role="status" className="text-toq/70">
+            {holat === 'xato' ? f.joyXato : xarita ? f.joyOlindi : ''}
+          </span>
+        </div>
+      </div>
+      <label className="text-sm font-semibold sm:col-span-2">
+        {f.zakaz}
+        <textarea name="zakaz" required rows={4} maxLength={800} placeholder={f.zakazNamuna} className={maydon} />
+      </label>
+      <div className="sm:col-span-2">
+        <button type="submit" className="w-full cursor-pointer rounded-full bg-oltin px-8 py-4 font-semibold text-toq transition hover:bg-toq hover:text-krem">
+          {f.yuborish}
+        </button>
+        <p className="mt-3 text-sm text-toq/70">{f.izoh}</p>
+        {havola && (
+          <p role="status" className="mt-3 border border-oltin-toq/40 bg-qum p-4 text-sm">
+            {f.tayyor}{' '}
+            <a href={havola} target="_blank" rel="noreferrer" className="font-semibold text-oltin-toq underline">
+              {f.ochish}
+            </a>
+          </p>
+        )}
+      </div>
+    </form>
+  )
+}
