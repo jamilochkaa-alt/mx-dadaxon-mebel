@@ -3,7 +3,7 @@ import { useTil } from '../i18n'
 import Ariza from './Ariza'
 
 const raqam = `tel:${kontakt.telefon.replace(/\s/g, '')}`
-const tashqi = 'rounded-full border border-toq/30 px-8 py-4 font-semibold transition hover:bg-toq hover:text-krem'
+const tashqi = 'rounded-full border border-krem/30 px-6 py-3 font-semibold transition hover:bg-krem hover:text-toq'
 
 export default function Boglanish() {
   const { t } = useTil()
@@ -13,23 +13,25 @@ export default function Boglanish() {
       <div className="mt-10 mb-20">
         <Ariza />
       </div>
-      <h3 className="font-display text-3xl font-semibold">{t.aloqa.sarlavha}</h3>
-      <p className="mt-4 text-toq/70">{t.aloqa.matn}</p>
-      <a
-        href={raqam}
-        className="mt-10 inline-block font-display text-5xl font-semibold tabular-nums text-oltin-toq underline-offset-8 hover:underline md:text-7xl"
-      >
-        {kontakt.telefon}
-      </a>
-      <div className="mt-10 flex flex-wrap justify-center gap-4">
-        <a href={kontakt.telegram} target="_blank" rel="noreferrer" className={tashqi}>
-          {t.aloqa.telegram}
+      <div className="mx-auto max-w-2xl rounded-[2.5rem] bg-toq px-5 py-12 text-krem shadow-xl md:px-12 md:py-16">
+        <h3 className="font-display text-3xl font-semibold text-balance md:text-5xl">{t.aloqa.sarlavha}</h3>
+        <p className="mt-3 text-krem/75 md:text-lg">{t.aloqa.matn}</p>
+        <a
+          href={raqam}
+          className="mt-8 inline-block rounded-full bg-oltin px-6 py-4 text-[clamp(1.25rem,6vw,2.25rem)] font-bold whitespace-nowrap text-toq tabular-nums transition hover:bg-krem md:px-10"
+        >
+          {kontakt.telefon}
         </a>
-        <a href={kontakt.instagram} target="_blank" rel="noreferrer" className={tashqi}>
-          Instagram
-        </a>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <a href={kontakt.telegram} target="_blank" rel="noreferrer" className={tashqi}>
+            {t.aloqa.telegram}
+          </a>
+          <a href={kontakt.instagram} target="_blank" rel="noreferrer" className={tashqi}>
+            Instagram
+          </a>
+        </div>
+        <p className="mt-8 border-t border-oltin/30 pt-6 text-krem/75">{t.aloqa.manzil}</p>
       </div>
-      <p className="mt-10 text-toq/70">{t.aloqa.manzil}</p>
     </section>
   )
 }

@@ -46,7 +46,7 @@ const uz = {
   qadamlar: [
     { nom: 'Murojaat', matn: 'Telefon yoki Telegram orqali nima kerakligini aytasiz.' },
     { nom: 'O‘lchov va dizayn', matn: 'O‘lchamlarni olib, material va ko‘rinishni kelishamiz.' },
-    { nom: 'Ishlab chiqarish', matn: 'Kelishilgan loyiha bo‘yicha mebelingizni yasaymiz.' },
+    { nom: 'Ishlab chiqarish', matn: 'Kelishilgan loyiha bo‘yicha mebelingizni sifatli qilib yasaymiz.' },
     { nom: 'Yetkazib o‘rnatish', matn: 'Tayyor mebelni olib borib, joyiga o‘rnatamiz.' },
   ],
   forma: {
@@ -120,7 +120,7 @@ const ru: typeof uz = {
   qadamlar: [
     { nom: 'Обращение', matn: 'Расскажите по телефону или в Telegram, что вам нужно.' },
     { nom: 'Замер и дизайн', matn: 'Снимаем размеры, согласуем материал и внешний вид.' },
-    { nom: 'Изготовление', matn: 'Делаем мебель по согласованному проекту.' },
+    { nom: 'Изготовление', matn: 'Качественно делаем мебель по согласованному проекту.' },
     { nom: 'Доставка и монтаж', matn: 'Привозим готовую мебель и устанавливаем на место.' },
   ],
   forma: {
@@ -194,7 +194,7 @@ const en: typeof uz = {
   qadamlar: [
     { nom: 'Get in touch', matn: 'Tell us what you need by phone or Telegram.' },
     { nom: 'Measuring and design', matn: 'We take measurements and agree on materials and looks.' },
-    { nom: 'Production', matn: 'We build your furniture to the agreed design.' },
+    { nom: 'Production', matn: 'We build your furniture to the agreed design, with care for quality.' },
     { nom: 'Delivery and fitting', matn: 'We bring the finished furniture and install it.' },
   ],
   forma: {

@@ -56,8 +56,9 @@ export default function Ariza() {
           name="tel"
           type="tel"
           required
+          defaultValue="+998 "
           autoComplete="tel"
-          pattern="[+]?[0-9 \(\)\-]{7,20}"
+          pattern="\+998[ \(\)\-]*([0-9][ \(\)\-]*){9}|(?!\+998)[+]?([0-9][ \(\)\-]*){9,15}"
           title={f.telXato}
           className={maydon}
         />
