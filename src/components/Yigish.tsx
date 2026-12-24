@@ -25,8 +25,8 @@ export default function Yigish() {
     [
       y.xabar,
       `${y.tur}: ${y.turlar[tur]}`,
-      `${y.eni}: ${eni} sm`,
-      `${y.boyi}: ${boyi} sm`,
+      `${y.eni}: ${eni} ${y.sm}`,
+      `${y.boyi}: ${boyi} ${y.sm}`,
       `${y.rang}: ${rang.nomi[til]}`,
       `${y.material}: ${y.materiallar[material]}`,
     ].join('\n'),
@@ -35,7 +35,7 @@ export default function Yigish() {
   const surgich = (nom: string, [kichik, katta]: [number, number, number], qiymat: number, ozgartir: (n: number) => void) => (
     <label className="block">
       <span className="flex items-baseline justify-between font-semibold">
-        {nom} <span className="text-2xl font-bold tabular-nums">{qiymat} sm</span>
+        {nom} <span className="text-2xl font-bold tabular-nums">{qiymat} {y.sm}</span>
       </span>
       <input type="range" min={kichik} max={katta} step={5} value={qiymat} onChange={(e) => ozgartir(+e.target.value)} className="surgich mt-1" />
     </label>
@@ -47,7 +47,7 @@ export default function Yigish() {
       <p className="mt-4 max-w-xl text-toq/75">{y.matn}</p>
       <div className="mt-10 grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
         <div className="sticky top-[6.2rem] z-5 self-start overflow-hidden rounded-3xl bg-qum shadow-lg shadow-krem lg:top-24">
-          <Mebel tur={tur} eni={eni} boyi={boyi} rang={rang} material={material} olchamli className="devor w-full text-toq" />
+          <Mebel tur={tur} eni={eni} boyi={boyi} rang={rang} material={material} olchamli={y.sm} className="devor w-full text-toq" />
         </div>
         <div className="grid content-start gap-7">
           <div>

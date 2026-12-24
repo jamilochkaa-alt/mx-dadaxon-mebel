@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from 'react'
 import type { MaterialTuri, Rang, Tur } from '../data/ranglar'
 
-type Props = { tur: Tur; eni: number; boyi: number; rang: Rang; material: MaterialTuri; olchamli?: boolean; className?: string }
+type Props = { tur: Tur; eni: number; boyi: number; rang: Rang; material: MaterialTuri; olchamli?: string; className?: string }
 
 // Mebelni haqiqiy nisbatda chizadi: 1 birlik = 1 sm
 export default function Mebel({ tur, eni, boyi, rang, material, olchamli, className }: Props) {
@@ -139,9 +139,9 @@ export default function Mebel({ tur, eni, boyi, rang, material, olchamli, classN
       {olchamli && (
         <g stroke="currentColor" strokeWidth="1" fill="currentColor" fontSize="15" fontWeight="700" textAnchor="middle">
           <path d={`M${x} ${pol + 14}H${x + eni}M${x} ${pol + 9}v10M${x + eni} ${pol + 9}v10`} fill="none" />
-          <text x={W / 2} y={pol + 33} stroke="none">{eni} sm</text>
+          <text x={W / 2} y={pol + 33} stroke="none">{eni} {olchamli}</text>
           <path d={`M${x - 13} ${y}V${pol}M${x - 18} ${y}h10M${x - 18} ${pol}h10`} fill="none" />
-          <text stroke="none" transform={`translate(${x - 19} ${(y + pol) / 2}) rotate(-90)`}>{boyi} sm</text>
+          <text stroke="none" transform={`translate(${x - 19} ${(y + pol) / 2}) rotate(-90)`}>{boyi} {olchamli}</text>
         </g>
       )}
     </svg>
