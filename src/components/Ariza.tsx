@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { kontakt } from '../data/site'
 import { useTil } from '../i18n'
+import { telegramHavola } from '../telegram'
 
 const maydon = 'mt-2 w-full rounded-3xl border border-toq/25 bg-white px-4 py-3 outline-none transition focus:border-oltin-toq'
 
@@ -38,8 +38,7 @@ export default function Ariza() {
     ]
       .filter(Boolean)
       .join('\n')
-    // Server yo'q: ariza mijozning Telegramida tayyor xabar bo'lib ochiladi
-    const url = `https://t.me/+${kontakt.telefon.replace(/\D/g, '')}?text=${encodeURIComponent(matn)}`
+    const url = telegramHavola(matn)
     setHavola(url)
     window.open(url, '_blank', 'noopener')
   }

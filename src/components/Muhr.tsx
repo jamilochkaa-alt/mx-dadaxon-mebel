@@ -65,7 +65,7 @@ export default function Muhr() {
         aria-controls="muhr-menyu"
         aria-label={t.hero.buyurtma}
         onClick={() => setOchiq(!ochiq)}
-        className="relative size-24 cursor-pointer rounded-full border border-oltin/60 bg-toq shadow-xl shadow-toq/30 transition hover:scale-105"
+        className="relative size-20 md:size-24 cursor-pointer rounded-full border border-oltin/60 bg-toq shadow-xl shadow-toq/30 transition hover:scale-105"
       >
         <svg viewBox="0 0 100 100" aria-hidden="true" className="muhr-aylana absolute inset-0 size-full">
           <path id="muhr-yol" d="M50 12a38 38 0 1 1-.01 0" fill="none" />

@@ -1,17 +1,17 @@
-import { useState } from 'react'
 import { mahsulotlar, toifalar, type Toifa } from '../data/site'
 import { useTil } from '../i18n'
 import Chizma from './Chizma'
 
 const filtrlar = ['Barchasi', ...toifalar] as const
 
-export default function Katalog() {
+type Filtr = 'Barchasi' | Toifa
+
+export default function Katalog({ tanlangan, setTanlangan }: { tanlangan: Filtr; setTanlangan: (f: Filtr) => void }) {
   const { til, t } = useTil()
-  const [tanlangan, setTanlangan] = useState<'Barchasi' | Toifa>('Barchasi')
   const royxat = mahsulotlar.filter((m) => tanlangan === 'Barchasi' || m.toifa === tanlangan)
 
   return (
-    <section id="katalog" className="mx-auto max-w-6xl px-5 py-24 md:py-32">
+    <section id="katalog" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
       <h2 className="font-display text-4xl font-semibold md:text-6xl">{t.katalog}</h2>
       <p className="mt-4 max-w-xl text-toq/70">{t.katalogIzoh}</p>
       <div className="mt-8 flex flex-wrap gap-x-7 gap-y-1 border-b border-toq/15">
@@ -29,13 +29,13 @@ export default function Katalog() {
           </button>
         ))}
       </div>
-      <div className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-6">
+      <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-6 md:gap-x-6 md:gap-y-14">
         {royxat.map((m, i) => {
           // To'liq ro'yxatda qatorlar 2 / 3 / 2 bo'lib joylashadi
           const kichik = tanlangan === 'Barchasi' && i >= 2 && i <= 4
           return (
-            <article key={m.id} className={`group ${kichik ? 'md:col-span-2' : 'md:col-span-3'}`}>
-              <div className={`overflow-hidden rounded-3xl bg-toq ${kichik ? 'aspect-4/5' : 'aspect-4/3'}`}>
+            <article key={m.id} className={`group ${royxat.length % 2 && i === 0 ? 'max-md:col-span-2' : ''} ${kichik ? 'md:col-span-2' : 'md:col-span-3'}`}>
+              <div className={`overflow-hidden rounded-3xl bg-toq aspect-4/3 ${kichik ? 'md:aspect-4/5' : ''}`}>
                 {m.rasm ? (
                   <img
                     src={m.rasm}
@@ -52,8 +52,8 @@ export default function Katalog() {
                   </div>
                 )}
               </div>
-              <h3 className="mt-5 font-display text-3xl font-semibold">{m.nomi[til]}</h3>
-              <p className="mt-1 text-toq/70">{m.tavsif[til]}</p>
+              <h3 className="mt-3 font-display text-xl md:mt-5 md:text-3xl font-semibold">{m.nomi[til]}</h3>
+              <p className="mt-1 text-sm text-toq/70 md:text-base">{m.tavsif[til]}</p>
             </article>
           )
         })}
