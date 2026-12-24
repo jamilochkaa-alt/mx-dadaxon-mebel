@@ -19,11 +19,3 @@ export type MaterialTuri = (typeof materiallar)[number]
 
 export const turlar = ['kupe', 'oshxona', 'tv', 'dahliz'] as const
 export type Tur = (typeof turlar)[number]
-
-// Santimetrda: eng kichik, eng katta, boshlang'ich
-export const olcham: Record<Tur, { eni: [number, number, number]; boyi: [number, number, number] }> = {
-  kupe: { eni: [120, 400, 220], boyi: [200, 280, 240] },
-  oshxona: { eni: [180, 420, 300], boyi: [200, 270, 230] },
-  tv: { eni: [160, 400, 280], boyi: [180, 270, 220] },
-  dahliz: { eni: [100, 260, 170], boyi: [200, 270, 230] },
-}
