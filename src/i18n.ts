@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 
-export const tillar = ['uz', 'ru', 'en'] as const
+export const tillar = ['uz', 'ru'] as const
 export type Til = (typeof tillar)[number]
 
 const uz = {
@@ -151,81 +151,7 @@ const ru: typeof uz = {
   },
 }
 
-const en: typeof uz = {
-  meta: 'MX DADAXON MEBEL: 19 years of experience. Custom-made furniture. Tashkent, Chilanzar.',
-  tilTanlash: 'Choose language',
-  menyu: { katalog: 'Catalogue', buyurtma: 'Custom', jarayon: 'How we work', boglanish: 'Contact' },
-  hero: {
-    boshi: 'Furniture for your home,',
-    urgu: 'made to your exact',
-    oxiri: 'size',
-    matn: 'With 19 years of experience, we make custom furniture for kitchens, bedrooms, living rooms, kids’ rooms, hallways and offices.',
-    buyurtma: 'Place an order',
-    katalog: 'View catalogue',
-  },
-  katalog: 'Catalogue',
-  katalogIzoh: 'Photos are examples. Send us a picture of the furniture you want and we will make it to your size.',
-  barchasi: 'All',
-  toifa: {
-    Oshxona: 'Kitchen',
-    Yotoqxona: 'Bedroom',
-    Mehmonxona: 'Living room',
-    'Bolalar xonasi': 'Kids’ room',
-    Dahliz: 'Hallway',
-    Ofis: 'Office',
-  },
-  zakaz: {
-    sarlavha: 'We also make to order',
-    matn: 'Need something that isn’t in the catalogue? Send us your measurements, a photo or an idea and we will build it. Our materials are LDSP, LMDF and acrylic. We serve foreign citizens too.',
-    tugma: 'Send us your idea',
-  },
-  material: {
-    sarlavha: 'Materials and equipment',
-    royxat: [
-      { nom: 'LDSP', matn: 'Laminated chipboard: a sturdy, practical material.' },
-      { nom: 'LMDF', matn: 'Laminated MDF: a dense, smooth material.' },
-      { nom: 'Acrylic', matn: 'For glossy, smooth fronts.' },
-      { nom: 'PVC edging', matn: 'Edges are sealed with PVC edge banding.' },
-    ],
-    uskuna: 'German equipment',
-    uskunaMatn: 'All our equipment is German.',
-  },
-  jarayon: 'How we work',
-  qadamlar: [
-    { nom: 'Get in touch', matn: 'Tell us what you need by phone or Telegram.' },
-    { nom: 'Measuring and design', matn: 'We take measurements and agree on materials and looks.' },
-    { nom: 'Production', matn: 'We build your furniture to the agreed design, with care for quality.' },
-    { nom: 'Delivery and fitting', matn: 'We bring the finished furniture and install it.' },
-  ],
-  forma: {
-    sarlavha: 'Leave a request',
-    xabar: 'New request from the website',
-    ism: 'Your name',
-    tel: 'Phone number',
-    telXato: 'Enter the full number, for example +998 90 123 45 67',
-    manzil: 'Your address',
-    xarita: 'On the map',
-    joylashuv: 'Add my location',
-    qidirilmoqda: 'Locating…',
-    joyOlindi: 'Location added',
-    joyXato: 'Could not get your location, please type the address',
-    zakaz: 'What furniture do you need?',
-    zakazNamuna: 'For example: kitchen, 3 metres, white',
-    yuborish: 'Send via Telegram',
-    izoh: 'Telegram will open. Press “Send” there so your request reaches us.',
-    tayyor: 'Your message is ready. If Telegram did not open:',
-    ochish: 'Open Telegram',
-  },
-  aloqa: {
-    sarlavha: 'Ready to order?',
-    matn: 'Call us and we will advise you.',
-    qongiroq: 'Call us',
-    telegram: 'Telegram channel',
-    manzil: 'Chilanzar-9, Tashkent',
-  },
-}
-
-export const matnlar = { uz, ru, en }
+export const matnlar = { uz, ru }
 
 export const TilContext = createContext<{ til: Til; setTil: (t: Til) => void }>({ til: 'uz', setTil: () => {} })
 

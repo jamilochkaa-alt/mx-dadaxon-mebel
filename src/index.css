@@ -79,7 +79,7 @@ section {
   html {
     scroll-behavior: auto;
   }
-  .muhr-aylana,
+  /* Muhr doim aylanadi: telefon quvvat tejash rejimida ham to'xtamasin */
   .chizma-jonli * {
     animation: none;
   }
