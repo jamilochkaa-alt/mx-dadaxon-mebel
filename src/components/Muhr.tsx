@@ -35,7 +35,7 @@ export default function Muhr() {
   ]
 
   return (
-    <div className="fixed right-4 bottom-4 z-20 flex flex-col items-end gap-3 md:right-8 md:bottom-8">
+    <div className="muhr-joy fixed right-4 bottom-4 z-20 flex flex-col items-end gap-3 md:right-8 md:bottom-8">
       <ul id="muhr-menyu" className={`flex flex-col items-end gap-3 pr-2 ${ochiq ? '' : 'pointer-events-none invisible'}`}>
         {tugmalar.map((b, i) => (
           <li

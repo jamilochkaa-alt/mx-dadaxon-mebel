@@ -251,3 +251,13 @@ section {
     opacity: 0;
   }
 }
+
+/* "O'zing yig'" tugmalari ustida belgi chetga chiqadi */
+.muhr-joy {
+  transition: transform 0.35s ease, opacity 0.35s;
+}
+html[data-yigish] .muhr-joy {
+  transform: translateX(130%);
+  opacity: 0;
+  pointer-events: none;
+}

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { materiallar, turlar, type Rang, type Tur } from '../data/ranglar'
 import { boshlangich, chegara, moslab, type Yigma } from '../data/yigma'
 import { useTil } from '../i18n'
@@ -50,7 +50,18 @@ export default function Yigish() {
   const y = hamma[tur]
   const c = chegara(y)
   const s = tanlovlar[tur]
-  const ozgar = (o: Partial<Yigma>) => setHamma((h) => ({ ...h, [tur]: moslab({ ...h[tur], ...o }) }))
+  // Bosilgan narsa darrov ko'rinsin: ichki tanlovda eshiksiz, tashqi tanlovda yopiq holat
+  const ozgar = (o: Partial<Yigma>) => {
+    setHamma((h) => ({ ...h, [tur]: moslab({ ...h[tur], ...o }) }))
+    if (tur === 'kupe' && !('eni' in o || 'boyi' in o)) setHolat('ichi' in o || 'chiroq' in o ? 'eshiksiz' : 'yopiq')
+  }
+  // Tanlovlar ustida dumaloq belgi tugmalarni yopmasin
+  const joy = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const kuzat = new IntersectionObserver(([e]) => document.documentElement.toggleAttribute('data-yigish', e.isIntersecting), { rootMargin: '-55% 0px -5% 0px' })
+    kuzat.observe(joy.current!)
+    return () => kuzat.disconnect()
+  }, [])
   const rangNom = { kupe: [k.rang, ''], oshxona: [k.pastRang, k.tepaRang], tv: [k.rang, k.panelRang], dahliz: [k.rang, k.panelRang] }[tur]
 
   const satrlar = [
@@ -87,11 +98,7 @@ export default function Yigish() {
       <Tugmalar
         royxat={royxat[x] as readonly string[]}
         tanlangan={y[x] as string}
-        tanla={(v) => {
-          ozgar({ [x]: v })
-          if (x === 'ichi') setHolat('eshiksiz')
-          if (x === 'eshikTuri' || x === 'profil') setHolat('yopiq')
-        }}
+        tanla={(v) => ozgar({ [x]: v })}
         nom={(v) => (k[x] as Record<string, string>)[v]}
       />
     </Qism>
@@ -114,7 +121,7 @@ export default function Yigish() {
       </div>
       <div className="mt-5 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
         <div className="sticky top-[5.6rem] z-5 -mx-5 self-start bg-krem pb-3 lg:top-24 lg:mx-0 lg:pb-0">
-          <Uch y={y} holat={holat} nom={k.turlar[tur]} className="aspect-[1/0.82] max-h-[46svh] w-full lg:aspect-[1/0.86] lg:max-h-none lg:rounded-3xl" />
+          <Uch y={y} holat={holat} nom={k.turlar[tur]} className="aspect-[1/0.82] max-h-[40svh] w-full lg:aspect-[1/0.86] lg:max-h-none lg:rounded-3xl" />
           <div className="pointer-events-none absolute inset-x-4 bottom-6 flex flex-wrap items-end justify-between gap-2 lg:bottom-4">
             <span className="rounded-full bg-black/60 px-3 py-1.5 text-sm font-semibold text-white">{k.aylantir}</span>
             {tur === 'kupe' && (
@@ -128,7 +135,7 @@ export default function Yigish() {
             )}
           </div>
         </div>
-        <div className="grid content-start gap-7">
+        <div ref={joy} className="grid content-start gap-7">
           {tur === 'oshxona' && (
             <Qism nom={k.qavat}>
               <Tugmalar royxat={['3', '2']} tanlangan={String(y.qavat)} tanla={(v) => ozgar(v === '3' ? { qavat: 3, boyi: 270 } : { qavat: 2, boyi: 220 })} nom={(v) => k.qavatlar[v as '2' | '3']} />
