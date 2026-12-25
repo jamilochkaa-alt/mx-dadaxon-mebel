@@ -10,6 +10,7 @@ export const ranglar: Rang[] = [
   { id: 'yongoq', hex: '#7a5238', yogoch: true, nomi: { uz: 'Yong‘oq', ru: 'Орех' } },
   { id: 'kulrang', hex: '#9a9f9c', nomi: { uz: 'Kulrang', ru: 'Серый' } },
   { id: 'grafit', hex: '#43484a', nomi: { uz: 'Grafit', ru: 'Графит' } },
+  { id: 'qora', hex: '#1e1d1c', nomi: { uz: 'Qora', ru: 'Чёрный' } },
   { id: 'zaytun', hex: '#66735c', nomi: { uz: 'Zaytun', ru: 'Оливковый' } },
   { id: 'kok', hex: '#4a6780', nomi: { uz: 'Ko‘k', ru: 'Синий' } },
 ]

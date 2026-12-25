@@ -8,7 +8,7 @@ import { Ranglar, Tugmalar } from './Tanlov'
 import Uch from './Uch'
 
 type Kalit = 'eshikTuri' | 'ichi' | 'profil' | 'shakl' | 'tosh' | 'ustun' | 'tutqich'
-type HaYoq = 'chiroq' | 'penal' | 'tepa' | 'reyka' | 'oyna' | 'orindiq'
+type HaYoq = 'chiziq' | 'chiroq' | 'penal' | 'tepa' | 'reyka' | 'oyna' | 'orindiq'
 
 const royxat: { [K in Kalit]: readonly Yigma[K][] } = {
   eshikTuri: ['oynali', 'aralash', 'rangli', 'shisha', 'oyna'],
@@ -22,7 +22,7 @@ const royxat: { [K in Kalit]: readonly Yigma[K][] } = {
 
 // Har bir mebel turida qaysi tanlovlar chiqadi
 const tanlovlar: Record<Tur, { kalit: Kalit[]; haYoq: HaYoq[]; ikkiRang: boolean }> = {
-  kupe: { kalit: ['eshikTuri', 'profil', 'ichi'], haYoq: ['chiroq'], ikkiRang: false },
+  kupe: { kalit: ['eshikTuri', 'profil', 'ichi'], haYoq: ['chiziq', 'chiroq'], ikkiRang: false },
   oshxona: { kalit: ['shakl', 'tosh', 'tutqich'], haYoq: ['penal', 'chiroq'], ikkiRang: true },
   tv: { kalit: ['ustun', 'tutqich'], haYoq: ['tepa', 'reyka', 'chiroq'], ikkiRang: true },
   dahliz: { kalit: ['tutqich'], haYoq: ['oyna', 'orindiq', 'chiroq'], ikkiRang: true },

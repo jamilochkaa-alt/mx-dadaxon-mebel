@@ -36,7 +36,7 @@ function yogoch(): T.CanvasTexture {
 }
 
 export function sahnaYarat(joy: HTMLElement) {
-  const chizuvchi = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
+  const chizuvchi = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false })
   chizuvchi.shadowMap.enabled = true
   chizuvchi.shadowMap.type = T.PCFSoftShadowMap
   chizuvchi.toneMapping = T.ACESFilmicToneMapping
@@ -75,8 +75,61 @@ export function sahnaYarat(joy: HTMLElement) {
   const qoraM = std({ color: '#1b1a19', roughness: 0.45 })
   const ichM = std({ color: '#cbb598', map: tola, roughness: 0.7 })
   const ichQora = std({ color: '#4a4038', roughness: 0.8 })
-  const shishaM = new T.MeshPhysicalMaterial({ color: '#2a2622', roughness: 0.06, metalness: 0.1, transparent: true, opacity: 0.5, clearcoat: 1, side: T.DoubleSide, depthWrite: false })
-  const oynaM = std({ color: '#cfd6d6', roughness: 0.03, metalness: 1, envMap: muhit.texture, envMapIntensity: 1.5 })
+  const shishaM = new T.MeshPhysicalMaterial({ color: '#2a2622', roughness: 0.06, metalness: 0.1, transparent: true, opacity: 0.4, clearcoat: 1, side: T.DoubleSide, depthWrite: false })
+  // Oynada ko'rinadigan qarshi tomon: bir marta chiziladi, telefonga yengil
+  const aks = new T.WebGLCubeRenderTarget(1024, { generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, type: T.HalfFloatType })
+  {
+    const q = new T.Scene()
+    const eski: T.Material[] = []
+    const m = (color: string, yorug = 0) => {
+      const x = new T.MeshStandardMaterial({ color, roughness: 0.9, emissive: color, emissiveIntensity: yorug })
+      eski.push(x)
+      return x
+    }
+    const b = (x: number, y: number, z: number, w: number, h: number, d: number, mt: T.Material) => {
+      const k = new T.Mesh(new T.BoxGeometry(w, h, d), mt)
+      k.position.set(x, y, z)
+      q.add(k)
+    }
+    b(0, -0.05, 3, 12, 0.1, 9, m('#b98f64', 0.12))
+    b(0, 2.75, 3, 12, 0.1, 9, m('#f1ece4', 0.5))
+    b(0, 1.35, 5.2, 12, 2.8, 0.1, m('#cfc3b2', 0.25))
+    b(-4.2, 1.35, 2.5, 0.1, 2.8, 7, m('#e6ddd0', 0.3))
+    b(4.2, 1.35, 2.5, 0.1, 2.8, 7, m('#ddd2c3', 0.3))
+    const re = m('#8a6446', 0.12)
+    for (let x = -0.2; x < 4.2; x += 0.11) b(x, 1.35, 5.1, 0.06, 2.7, 0.06, re)
+    b(-4.1, 1.45, 2.6, 0.06, 1.9, 1.9, m('#f7fbff', 1.5))
+    b(2.1, 0.85, 4.95, 2.3, 1.1, 0.16, m('#5e6a56', 0.15))
+    b(2.1, 0.24, 3.9, 2.1, 0.44, 2.1, m('#4a3a2e', 0.1))
+    b(2.1, 0.53, 3.85, 2.05, 0.2, 2, m('#f4efe6', 0.35))
+    b(2.1, 0.64, 3.35, 2.1, 0.05, 0.9, m('#b9764f', 0.2))
+    for (const s of [-1, 1]) {
+      b(2.1 + s * 0.5, 0.74, 4.65, 0.8, 0.26, 0.36, m('#ffffff', 0.4))
+      b(2.1 + s * 1.5, 0.28, 4.7, 0.5, 0.5, 0.42, m('#33281f', 0.1))
+      b(2.1 + s * 1.5, 0.95, 4.7, 0.26, 0.3, 0.26, m('#ffe2b0', 1.6))
+    }
+    q.add(new T.HemisphereLight('#fff6ea', '#9b8468', 1.2))
+    const kub = new T.CubeCamera(0.1, 20, aks)
+    kub.position.set(0, 1.25, 0.9)
+    kub.update(chizuvchi, q)
+    q.traverse((o) => (o as T.Mesh).geometry?.dispose())
+    eski.forEach((x) => x.dispose())
+  }
+  // Aks xona devorlariga moslab hisoblanadi, shunda oyna haqiqiydek ko'rinadi
+  const oynaM = new T.ShaderMaterial({
+    uniforms: { aks: { value: aks.texture } },
+    vertexShader: `varying vec3 vW; varying vec3 vN;
+      void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform samplerCube aks; varying vec3 vW; varying vec3 vN;
+      void main() {
+        vec3 r = reflect(normalize(vW - cameraPosition), normalize(vN));
+        vec3 m = max((vec3(4.15, 2.7, 5.05) - vW) / r, (vec3(-4.15, 0.0, -0.6) - vW) / r);
+        vec3 d = vW + r * min(min(m.x, m.y), m.z) - vec3(0.0, 1.25, 0.9);
+        gl_FragColor = vec4(textureCube(aks, d).rgb * vec3(0.93, 0.96, 0.95) + 0.015, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  })
   const ekranM = new T.MeshPhysicalMaterial({ color: '#0b0c0d', roughness: 0.12, clearcoat: 1 })
   const doimiy: T.Material[] = [devorM, shiftM, polM, nurM, qoraM, ichM, ichQora, shishaM, oynaM, ekranM]
 
@@ -269,14 +322,15 @@ export function sahnaYarat(joy: HTMLElement) {
       const eg = new T.Group()
       const kochma = i in juft
       const chet = i === 0 || i === e - 1
-      const turi = y.eshikTuri === 'oynali' ? (chet === (e > 3) ? 'shisha' : 'oyna') : y.eshikTuri === 'aralash' ? (e === 2 ? (i ? 'rangli' : 'shisha') : chet ? 'rangli' : 'shisha') : y.eshikTuri
-      const t = 0.022
+      const turi = y.eshikTuri === 'oynali' ? (e < 4 ? (i % 2 ? 'oyna' : 'shisha') : chet ? 'shisha' : 'oyna') : y.eshikTuri === 'aralash' ? (e === 2 ? (i ? 'rangli' : 'shisha') : chet ? 'rangli' : 'shisha') : y.eshikTuri
+      const t = y.chiziq ? 0.036 : 0.022
       const m = turi === 'rangli' ? f : turi === 'oyna' ? oynaM : shishaM
       quti(eg, 0.006 + t, t, 0.004, ew - 0.012 - 2 * t + 0.02, eh - 2 * t, 0.014, m)
       quti(eg, 0, 0, 0, t, eh, 0.028, pr)
       quti(eg, ew - t + 0.012, 0, 0, t, eh, 0.028, pr)
       quti(eg, 0, 0, 0, ew + 0.012, t * 0.8, 0.026, pr)
       quti(eg, 0, eh - t * 0.8, 0, ew + 0.012, t * 0.8, 0.026, pr)
+      if (y.chiziq) for (const u of [1 / 3, 2 / 3]) quti(eg, t, eh * u - 0.017, 0, ew - 2 * t + 0.012, 0.034, 0.026, pr)
       const px = x0 + 0.022 + i * ew - 0.006
       eg.position.set(px, 0.08, D - (kochma ? 0.034 : 0.068))
       g.add(eg)
@@ -677,6 +731,7 @@ export function sahnaYarat(joy: HTMLElement) {
       tola.dispose()
       polT.dispose()
       muhit.dispose()
+      aks.dispose()
       pm.dispose()
       chizuvchi.dispose()
       tuval.remove()

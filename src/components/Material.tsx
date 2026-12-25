@@ -8,7 +8,7 @@ import Uch from './Uch'
 // Material ko'rgazmasi: rang yoki material bosilsa, oshxona o'sha ko'rinishga kiradi
 export default function Material() {
   const { t, til } = useTil()
-  const [rang, setRang] = useState(ranglar[6])
+  const [rang, setRang] = useState(ranglar.find((r) => r.id === 'zaytun')!)
   const [material, setMaterial] = useState<MaterialTuri>('Akril')
   const y = useMemo(() => ({ ...boshlangich.oshxona, eni: 300, rang, rang2: rang, material }), [rang, material])
   return (

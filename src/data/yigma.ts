@@ -14,6 +14,7 @@ export type Yigma = {
   // kupe
   eshik: number
   eshikTuri: 'oynali' | 'rangli' | 'aralash' | 'shisha' | 'oyna'
+  chiziq: boolean
   ichi: 'aralash' | 'kiyim' | 'javon'
   profil: 'qora' | 'tilla' | 'kumush'
   // oshxona
@@ -35,19 +36,19 @@ const rang = (id: string) => ranglar.find((r) => r.id === id)!
 
 const umumiy: Yigma = {
   tur: 'kupe', eni: 280, boyi: 265, rang: rang('krem'), rang2: rang('krem'), material: 'LMDF', tutqich: 'yashirin', chiroq: true,
-  eshik: 4, eshikTuri: 'oynali', ichi: 'aralash', profil: 'qora',
+  eshik: 4, eshikTuri: 'oynali', chiziq: true, ichi: 'aralash', profil: 'qora',
   qavat: 2, shakl: 'togri', yon: 180, penal: true, tosh: 'oq',
   ustun: 'ikki', tepa: true, reyka: true, oyna: true, orindiq: true,
 }
 
 export const boshlangich: Record<Tur, Yigma> = {
-  kupe: umumiy,
+  kupe: { ...umumiy, eni: 260, boyi: 250, eshik: 2, rang: rang('qora') },
   oshxona: { ...umumiy, tur: 'oshxona', eni: 340, boyi: 270, qavat: 3, rang: rang('zaytun'), rang2: rang('krem') },
   tv: { ...umumiy, tur: 'tv', eni: 360, boyi: 260, rang: rang('krem'), rang2: rang('yongoq') },
   dahliz: { ...umumiy, tur: 'dahliz', eni: 220, boyi: 260, rang: rang('kulrang'), rang2: rang('eman') },
 }
 
-export const boshKupe: Yigma = { ...umumiy, eni: 330, boyi: 270, eshikTuri: 'oynali' }
+export const boshKupe: Yigma = { ...umumiy, eni: 260, boyi: 236, eshik: 2, rang: rang('qora') }
 
 export function chegara(y: Yigma): { eni: [number, number]; boyi: [number, number] } {
   if (y.tur === 'kupe') return { eni: [Math.max(120, y.eshik * 50), Math.min(500, y.eshik * 110)], boyi: [200, 300] }

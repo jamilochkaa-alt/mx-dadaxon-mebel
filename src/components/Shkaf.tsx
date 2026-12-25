@@ -12,7 +12,7 @@ export default function Shkaf({ tanla }: { tanla: (t: Toifa) => void }) {
   return (
     <div className="max-lg:-mx-5">
       <div className="relative">
-        <Uch y={boshKupe} holat={ochiq ? 'ochiq' : 'yopiq'} bosilsa={almash} nom={t.yigish.turlar.kupe} className="aspect-[1/0.92] sm:aspect-[1/0.8] lg:aspect-square lg:rounded-3xl" />
+        <Uch y={boshKupe} holat={ochiq ? 'ochiq' : 'yopiq'} bosilsa={almash} nom={t.yigish.turlar.kupe} rasm={`rasmlar/kupe-${ochiq ? 'ochiq' : 'yopiq'}.jpg`} className="aspect-[1/0.92] sm:aspect-[1/0.8] lg:aspect-square lg:rounded-3xl" />
         <button
           type="button"
           aria-expanded={ochiq}

@@ -3,10 +3,10 @@ import type { Yigma } from '../data/yigma'
 import type { Holat, sahnaYarat } from '../uch/sahna'
 import Mebel from './Mebel'
 
-type Props = { y: Yigma; holat?: Holat; bur?: number; bosilsa?: () => void; nom: string; className?: string }
+type Props = { y: Yigma; holat?: Holat; bur?: number; bosilsa?: () => void; nom: string; className?: string; rasm?: string }
 
 // 3D ko'rinish. 3D ishlamaydigan eski telefonda oddiy chizma chiqadi
-export default function Uch({ y, holat = 'yopiq', bur = -0.42, bosilsa, nom, className = '' }: Props) {
+export default function Uch({ y, holat = 'yopiq', bur = -0.42, bosilsa, nom, className = '', rasm }: Props) {
   const joy = useRef<HTMLDivElement>(null)
   const sahna = useRef<ReturnType<typeof sahnaYarat> | null>(null)
   const oxirgi = useRef({ y, holat })
@@ -48,8 +48,10 @@ export default function Uch({ y, holat = 'yopiq', bur = -0.42, bosilsa, nom, cla
 
   return (
     <div role="img" aria-label={nom} onClick={() => !sahna.current?.surildimi() && bosilsa?.()} className={`relative overflow-hidden bg-[#d8cfc2] ${className}`}>
+      {/* 3D yuklanguncha yoki umuman ochilmasa, tayyor rasm ko'rinadi */}
+      {rasm && <img src={rasm} alt="" className="absolute inset-0 size-full object-cover" />}
       <div ref={joy} className={`absolute inset-0 transition-opacity duration-700 ${bor === 'ha' ? '' : 'opacity-0'}`} />
-      {bor === 'yoq' && <Mebel tur={y.tur} eni={Math.min(y.eni, 440)} boyi={y.boyi} rang={y.rang} material={y.material} className="absolute inset-0 m-auto w-full text-toq" />}
+      {bor === 'yoq' && !rasm && <Mebel tur={y.tur} eni={Math.min(y.eni, 440)} boyi={y.boyi} rang={y.rang} material={y.material} className="absolute inset-0 m-auto w-full text-toq" />}
     </div>
   )
 }
