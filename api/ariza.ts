@@ -49,6 +49,8 @@ export async function POST(request: Request): Promise<Response> {
       body: JSON.stringify({ chat_id: chat, text }),
       signal: AbortSignal.timeout(8000),
     })
+    // Telegram rad etsa sababi Vercel jurnalida ko'rinadi (javobda token bo'lmaydi)
+    if (!r.ok) console.error('Telegram rad etdi:', r.status, await r.text())
     return javob(r.ok ? 200 : 502)
   } catch {
     return javob(502)
