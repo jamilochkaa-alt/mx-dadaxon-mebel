@@ -12,9 +12,9 @@ export default function Katalog() {
 
   return (
     <section id="katalog" className="mx-auto max-w-6xl px-5 py-24 md:py-32">
-      <h2 className="font-display text-4xl font-semibold md:text-6xl">{t.katalog}</h2>
-      <p className="mt-4 max-w-xl text-toq/70">{t.katalogIzoh}</p>
-      <div className="mt-8 flex flex-wrap gap-x-7 gap-y-1 border-b border-toq/15">
+      <h2 data-ochil className="font-display text-4xl font-semibold md:text-6xl">{t.katalog}</h2>
+      <p className="mt-4 max-w-xl text-matn/70">{t.katalogIzoh}</p>
+      <div className="mt-8 flex flex-wrap gap-x-7 gap-y-1 border-b border-matn/15">
         {filtrlar.map((f) => (
           <button
             key={f}
@@ -22,7 +22,7 @@ export default function Katalog() {
             aria-pressed={f === tanlangan}
             onClick={() => setTanlangan(f)}
             className={`-mb-px cursor-pointer border-b-2 py-3 text-sm font-semibold transition ${
-              f === tanlangan ? 'border-oltin-toq text-toq' : 'border-transparent text-toq/60 hover:text-toq'
+              f === tanlangan ? 'border-oltin-toq text-matn' : 'border-transparent text-matn/60 hover:text-matn'
             }`}
           >
             {f === 'Barchasi' ? t.barchasi : t.toifa[f]}
@@ -34,13 +34,14 @@ export default function Katalog() {
           // To'liq ro'yxatda qatorlar 2 / 3 / 2 bo'lib joylashadi
           const kichik = tanlangan === 'Barchasi' && i >= 2 && i <= 4
           return (
-            <article key={m.id} className={`group ${kichik ? 'md:col-span-2' : 'md:col-span-3'}`}>
+            <article key={m.id} data-ochil style={{ '--kechikish': `${(i % 3) * 120}ms` } as React.CSSProperties} className={`group ${kichik ? 'md:col-span-2' : 'md:col-span-3'}`}>
               <div className={`overflow-hidden rounded-3xl bg-toq ${kichik ? 'aspect-4/5' : 'aspect-4/3'}`}>
                 {m.rasm ? (
                   <img
                     src={m.rasm}
                     alt={m.nomi[til]}
                     loading="lazy"
+                    style={m.joy ? { objectPosition: m.joy } : undefined}
                     className="size-full object-cover transition duration-700 ease-out group-hover:scale-105"
                   />
                 ) : (
@@ -53,7 +54,7 @@ export default function Katalog() {
                 )}
               </div>
               <h3 className="mt-5 font-display text-3xl font-semibold">{m.nomi[til]}</h3>
-              <p className="mt-1 text-toq/70">{m.tavsif[til]}</p>
+              <p className="mt-1 text-matn/70">{m.tavsif[til]}</p>
             </article>
           )
         })}

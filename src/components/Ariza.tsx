@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { kontakt } from '../data/site'
 import { useTil } from '../i18n'
 
-const maydon = 'mt-2 w-full rounded-3xl border border-toq/25 bg-white px-4 py-3 outline-none transition focus:border-oltin-toq'
+const maydon = 'mt-2 w-full rounded-3xl border border-matn/25 bg-yuza px-4 py-3 outline-none transition focus:border-oltin-toq'
 
 export default function Ariza() {
   const { t } = useTil()
@@ -95,7 +95,7 @@ export default function Ariza() {
           >
             {holat === 'qidirilmoqda' ? f.qidirilmoqda : f.joylashuv}
           </button>
-          <span role="status" className="text-toq/70">
+          <span role="status" className="text-matn/70">
             {holat === 'xato' ? f.joyXato : xarita ? f.joyOlindi : ''}
           </span>
         </div>
@@ -107,10 +107,10 @@ export default function Ariza() {
       {/* Spam-botlar uchun tuzoq: odamga ko'rinmaydi */}
       <input name="sayt" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="sm:col-span-2">
-        <button type="submit" disabled={yuborish === 'ketyapti'} className="w-full disabled:opacity-60 cursor-pointer rounded-full bg-oltin px-8 py-4 font-semibold text-toq transition hover:bg-toq hover:text-krem">
+        <button type="submit" disabled={yuborish === 'ketyapti'} className="tugma w-full disabled:opacity-60 cursor-pointer rounded-full bg-oltin px-8 py-4 font-semibold text-toq hover:bg-toq hover:text-krem">
           {yuborish === 'ketyapti' ? f.yuborilmoqda : f.yuborish}
         </button>
-        <p className="mt-3 text-sm text-toq/70">{f.izoh}</p>
+        <p className="mt-3 text-sm text-matn/70">{f.izoh}</p>
         {yuborish === 'ketdi' && (
           <p role="status" className="mt-3 rounded-3xl bg-toq p-4 text-sm font-semibold text-krem">
             {f.yuborildi}

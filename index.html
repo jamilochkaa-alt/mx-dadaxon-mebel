@@ -6,8 +6,45 @@
     <meta name="description" content="MX DADAXON MEBEL — 19 yillik tajriba. Uy va ofis uchun buyurtma asosida mebel. Toshkent, Chilonzor." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>MX DADAXON MEBEL</title>
+    <meta name="theme-color" content="#24332b" />
+    <script>
+      // Sahifa chizilmasdan oldin tanlangan rejimni qo'yamiz (yorug' "chaqnash" bo'lmasin)
+      try {
+        var tema = localStorage.getItem('tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'tun' : 'kun')
+        document.documentElement.dataset.tema = tema
+      } catch (e) {}
+    </script>
+    <style>
+      #yuklanish{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:18px;background:#24332b;color:#e3a072;transition:opacity .6s ease,visibility .6s}
+      #yuklanish.ketdi{opacity:0;visibility:hidden}
+      #yuklanish svg{width:132px;height:132px;overflow:visible}
+      #yuklanish path{animation:qism .9s cubic-bezier(.16,1,.3,1) both}
+      #yuklanish path:nth-child(3){animation-delay:.05s}
+      #yuklanish path:nth-child(4),#yuklanish path:nth-child(5){animation-delay:.15s}
+      #yuklanish path:nth-child(1){animation-delay:.3s}
+      #yuklanish path:nth-child(2){animation-delay:.55s}
+      #yuklanish b{font:600 30px/1 Georgia,serif;color:#f0eee9;animation:qism .9s .6s both}
+      #yuklanish small{font:600 12px/1 system-ui,sans-serif;letter-spacing:.6em;margin-right:-.6em;animation:qism .9s .75s both}
+      #yuklanish i{width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#e3a072,transparent) 0 0/60% 100% no-repeat;animation:chiziq 1.3s ease-in-out infinite}
+      @keyframes qism{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+      @keyframes chiziq{from{background-position:-150% 0}to{background-position:250% 0}}
+      @media (prefers-reduced-motion:reduce){@keyframes qism{from{opacity:0}to{opacity:1}}}
+    </style>
+    <noscript><style>#yuklanish{display:none}</style></noscript>
   </head>
   <body>
+    <div id="yuklanish" aria-hidden="true">
+      <svg viewBox="345 197 565 568" fill="currentColor">
+        <path d="M443 465V275c0-38 30-68 68-68h231c38 0 68 30 68 68v180c-22 6-38 24-38 50v35h-47V272l-98 126-97-126v268h-48v-35c0-24-16-40-39-40Z" />
+        <path d="M555 540V350l72 95 73-95v190Z" />
+        <path d="M355 510c0-27 23-45 53-45s54 22 54 52v45h331v-45c0-30 22-52 52-52s53 18 53 45l-32 145c-4 17-16 25-34 25H421c-18 0-30-8-34-25Z" />
+        <path d="M429 693h43l-10 62h-23Z" />
+        <path d="M782 693h43l-10 62h-23Z" />
+      </svg>
+      <b>MX Dadaxon</b>
+      <small>MEBEL</small>
+      <i></i>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

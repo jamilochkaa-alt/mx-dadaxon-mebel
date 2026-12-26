@@ -2,16 +2,19 @@ import { useEffect, useState } from 'react'
 import Boglanish from './components/Boglanish'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import Ishlar from './components/Ishlar'
 import Jarayon from './components/Jarayon'
 import Katalog from './components/Katalog'
 import Material from './components/Material'
 import Muhr from './components/Muhr'
 import Zakaz from './components/Zakaz'
+import { useOchilish } from './ochilish'
 import { boshlangichTil, matnlar, TilContext } from './i18n'
 
 export default function App() {
   const [til, setTil] = useState(boshlangichTil)
   const t = matnlar[til]
+  useOchilish()
 
   useEffect(() => {
     document.documentElement.lang = til
@@ -29,6 +32,7 @@ export default function App() {
       <main>
         <Hero />
         <Katalog />
+        <Ishlar />
         <Zakaz />
         <Material />
         <Jarayon />

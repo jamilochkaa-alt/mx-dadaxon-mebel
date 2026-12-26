@@ -1,4 +1,6 @@
 import { tillar, useTil } from '../i18n'
+import Logo from './Logo'
+import TemaTugma from './TemaTugma'
 
 export default function Header() {
   const { til, setTil, t } = useTil()
@@ -12,10 +14,16 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-10 border-b border-oltin/30 bg-toq text-krem">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-5 py-3 md:gap-x-8">
-        <a href="#" className="font-display text-xl font-bold tracking-wide">
-          MX DADAXON <span className="text-oltin">MEBEL</span>
+        <a href="#" aria-label="MX Dadaxon Mebel" className="group flex items-center gap-2.5">
+          <Logo className="size-10 text-oltin transition duration-500 ease-out group-hover:scale-110 md:size-11" />
+          <span className="flex flex-col leading-none">
+            <span className="font-display text-xl font-semibold md:text-2xl">MX Dadaxon</span>
+            <span className="mt-1 text-[0.6rem] font-bold tracking-[0.5em] text-oltin">MEBEL</span>
+          </span>
         </a>
-        <div role="group" aria-label={t.tilTanlash} className="ml-auto flex overflow-hidden rounded-full border border-oltin/40 md:order-last">
+        <div className="ml-auto flex items-center gap-2 md:order-last">
+        <TemaTugma />
+        <div role="group" aria-label={t.tilTanlash} className="flex overflow-hidden rounded-full border border-oltin/40">
           {tillar.map((x) => (
             <button
               key={x}
@@ -31,9 +39,10 @@ export default function Header() {
             </button>
           ))}
         </div>
+        </div>
         <nav className="flex w-full flex-wrap gap-x-4 gap-y-1 text-sm md:gap-x-5 md:ml-auto md:w-auto">
           {havolalar.map((h) => (
-            <a key={h.href} href={h.href} className="hover:text-oltin">
+            <a key={h.href} href={h.href} className="havola pb-0.5 hover:text-oltin">
               {h.nom}
             </a>
           ))}

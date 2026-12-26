@@ -4,6 +4,8 @@
 @import '@fontsource-variable/manrope';
 @import 'tailwindcss';
 
+@custom-variant dark (&:where([data-tema='tun'], [data-tema='tun'] *));
+
 @theme {
   /* 60-30-10: 60% yumshoq oq, 30% to'q zaytun-yashil, 10% terrakota */
   --color-krem: #f0eee9;
@@ -11,8 +13,21 @@
   --color-oltin: #e3a072;
   --color-oltin-toq: #92461f;
   --color-toq: #24332b;
+  /* rejimga qarab o'zgaradigan ranglar */
+  --color-fon: #f0eee9;
+  --color-matn: #24332b;
+  --color-yuza: #ffffff;
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Manrope Variable', system-ui, sans-serif;
+}
+
+[data-tema='tun'] {
+  --color-fon: #141c17;
+  --color-matn: #f0eee9;
+  --color-yuza: #202c26;
+  --color-qum: #1b251f;
+  --color-oltin-toq: #e8ae84;
+  color-scheme: dark;
 }
 
 html {
@@ -21,8 +36,54 @@ html {
 }
 
 body {
-  background: var(--color-krem);
-  color: var(--color-toq);
+  background: var(--color-fon);
+  color: var(--color-matn);
+}
+
+/* Sokin animatsiyalar */
+[data-ochil]:not([data-korindi]) {
+  opacity: 0;
+}
+
+[data-korindi] {
+  animation: ochil 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--kechikish, 0ms) backwards;
+}
+
+@keyframes ochil {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+.tugma {
+  transition:
+    translate 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    scale 0.2s ease,
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s,
+    box-shadow 0.35s;
+}
+
+.tugma:hover {
+  translate: 0 -2px;
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.45);
+}
+
+.tugma:active {
+  scale: 0.96;
+}
+
+.havola {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition:
+    background-size 0.35s ease,
+    color 0.3s;
+}
+
+.havola:hover {
+  background-size: 100% 1px;
 }
 
 h1,
@@ -78,6 +139,17 @@ section {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  /* harakatsiz, faqat sokin paydo bo'lish */
+  @keyframes ochil {
+    from {
+      opacity: 0;
+    }
+  }
+  .tugma:hover,
+  .tugma:active {
+    translate: none;
+    scale: none;
   }
   /* Muhr doim aylanadi: telefon quvvat tejash rejimida ham to'xtamasin */
   .chizma-jonli * {
