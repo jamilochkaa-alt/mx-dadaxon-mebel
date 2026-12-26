@@ -22,7 +22,7 @@ export default function Ariza({ className = 'mx-auto max-w-2xl gap-5 sm:grid-col
     const matn = [
       f.xabar,
       `${f.ism}: ${qiymat('ism')}`,
-      `${f.tel}: ${qiymat('tel')}`,
+      `${f.tel}: ${qiymat('tel').replace(/[^\d+]/g, '')}`,
       `${f.manzil}: ${qiymat('manzil')}`,
       `${f.zakaz}: ${zakaz}`,
     ].join('\n')
@@ -78,7 +78,7 @@ export default function Ariza({ className = 'mx-auto max-w-2xl gap-5 sm:grid-col
           name="tel"
           type="tel"
           required
-          defaultValue="+998 "
+          defaultValue="+998"
           autoComplete="tel"
           pattern="\+998[ \(\)\-]*([0-9][ \(\)\-]*){9}|(?!\+998)[+]?([0-9][ \(\)\-]*){9,15}"
           title={f.telXato}

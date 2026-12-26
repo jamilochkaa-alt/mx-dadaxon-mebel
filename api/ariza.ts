@@ -6,6 +6,16 @@ declare const process: { env: Record<string, string | undefined> }
 
 const javob = (status: number) => Response.json({ ok: status === 200 }, { status })
 
+// Raqam probelsiz va davlat kodi bilan yoziladi (+998901234567): Telegramda bosilsa, qo'ng'iroq yoki mijozning akkaunti ochiladi
+function raqam(tel: string) {
+  const n = tel.replace(/\D/g, '').replace(/^00/, '')
+  if (tel.startsWith('+')) return '+' + n
+  if (n.length === 9) return '+998' + n
+  if (n.length === 10 && /^[08]/.test(n)) return '+998' + n.slice(1) // 0 90 123 45 67
+  if (n.length === 11 && n[0] === '8') return '+7' + n.slice(1) // Rossiya va Qozog'istonda 8 bilan yoziladi
+  return '+' + n
+}
+
 export async function POST(request: Request): Promise<Response> {
   let d: Record<string, unknown>
   try {
@@ -33,7 +43,7 @@ export async function POST(request: Request): Promise<Response> {
   const text = [
     `🆕 Saytdan yangi buyurtma, ${vaqt}`,
     `Ism: ${ism}`,
-    `Telefon: ${tel}`,
+    `Telefon: ${raqam(tel)}`,
     `Manzil: ${manzil}`,
     `Kerak: ${zakaz}`,
   ].join('\n')
