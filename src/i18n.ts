@@ -17,6 +17,11 @@ const uz = {
   },
   katalog: 'Katalog',
   katalogIzoh: 'Rasmlar namuna uchun. Xohlagan mebelingiz rasmini yuboring, o‘lchamingizga moslab yasab beramiz.',
+  ishlar: {
+    sarlavha: 'Ishlarimiz',
+    izoh: 'Tayyor mebellarimizni videoda ko‘ring.',
+    ijro: 'Videoni ko‘rish',
+  },
   barchasi: 'Barchasi',
   toifa: {
     Oshxona: 'Oshxona',
@@ -63,9 +68,11 @@ const uz = {
     joyXato: 'Joylashuv aniqlanmadi, manzilni yozib qoldiring',
     zakaz: 'Qanday mebel kerak?',
     zakazNamuna: 'Masalan: oshxona mebeli, 3 metr, oq rangda',
-    yuborish: 'Telegram orqali yuborish',
-    izoh: 'Telegram ochiladi. Ariza yetib borishi uchun u yerda «Yuborish» tugmasini bosing.',
-    tayyor: 'Xabar tayyor. Telegram ochilmagan bo‘lsa:',
+    yuborish: 'Buyurtma yuborish',
+    yuborilmoqda: 'Yuborilmoqda…',
+    yuborildi: 'Buyurtmangiz yuborildi. Tez orada bog‘lanamiz.',
+    izoh: 'Arizangiz to‘g‘ridan-to‘g‘ri bizga boradi.',
+    tayyor: 'Avtomatik yuborilmadi. Telegram orqali yuboring va u yerda «Yuborish»ni bosing:',
     ochish: 'Telegramni ochish',
   },
   aloqa: {
@@ -91,6 +98,11 @@ const ru: typeof uz = {
   },
   katalog: 'Каталог',
   katalogIzoh: 'Фото приведены для примера. Пришлите фото мебели, которую хотите, и мы сделаем её по вашим размерам.',
+  ishlar: {
+    sarlavha: 'Наши работы',
+    izoh: 'Посмотрите наши готовые изделия на видео.',
+    ijro: 'Смотреть видео',
+  },
   barchasi: 'Всё',
   toifa: {
     Oshxona: 'Кухня',
@@ -137,9 +149,11 @@ const ru: typeof uz = {
     joyXato: 'Не удалось определить место, впишите адрес',
     zakaz: 'Какая мебель нужна?',
     zakazNamuna: 'Например: кухня, 3 метра, белого цвета',
-    yuborish: 'Отправить через Telegram',
-    izoh: 'Откроется Telegram. Чтобы заявка дошла, нажмите там «Отправить».',
-    tayyor: 'Сообщение готово. Если Telegram не открылся:',
+    yuborish: 'Отправить заявку',
+    yuborilmoqda: 'Отправляем…',
+    yuborildi: 'Заявка отправлена. Мы скоро свяжемся с вами.',
+    izoh: 'Заявка придёт напрямую к нам.',
+    tayyor: 'Не удалось отправить автоматически. Отправьте через Telegram и нажмите там «Отправить»:',
     ochish: 'Открыть Telegram',
   },
   aloqa: {

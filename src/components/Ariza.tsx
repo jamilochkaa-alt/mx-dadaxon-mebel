@@ -10,6 +10,7 @@ export default function Ariza() {
   const [xarita, setXarita] = useState('')
   const [holat, setHolat] = useState<'' | 'qidirilmoqda' | 'xato'>('')
   const [havola, setHavola] = useState('')
+  const [yuborish, setYuborish] = useState<'' | 'ketyapti' | 'ketdi'>('')
 
   function joylashuvniOl() {
     if (!navigator.geolocation) return setHolat('xato')
@@ -24,9 +25,10 @@ export default function Ariza() {
     )
   }
 
-  function yubor(e: FormEvent<HTMLFormElement>) {
+  async function yubor(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const d = new FormData(e.currentTarget)
+    const forma = e.currentTarget
+    const d = new FormData(forma)
     const qiymat = (k: string) => String(d.get(k) ?? '').trim()
     const matn = [
       f.xabar,
@@ -38,14 +40,30 @@ export default function Ariza() {
     ]
       .filter(Boolean)
       .join('\n')
-    // Server yo'q: ariza mijozning Telegramida tayyor xabar bo'lib ochiladi
-    const url = `https://t.me/+${kontakt.telefon.replace(/\D/g, '')}?text=${encodeURIComponent(matn)}`
-    setHavola(url)
-    window.open(url, '_blank', 'noopener')
+    setHavola('')
+    setYuborish('ketyapti')
+    try {
+      const r = await fetch('/api/ariza', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...Object.fromEntries(d), xarita }),
+      })
+      if (!r.ok || !(await r.json()).ok) throw new Error('yuborilmadi')
+      forma.reset()
+      setXarita('')
+      setYuborish('ketdi')
+    } catch {
+      // Zaxira yo'l: ariza mijozning Telegramida tayyor xabar bo'lib ochiladi
+      setHavola(`https://t.me/+${kontakt.telefon.replace(/\D/g, '')}?text=${encodeURIComponent(matn)}`)
+      setYuborish('')
+    }
   }
 
   return (
-    <form onSubmit={yubor} onChange={() => setHavola('')} className="mx-auto grid max-w-2xl gap-5 text-left sm:grid-cols-2">
+    <form onSubmit={yubor} onChange={() => {
+        setHavola('')
+        if (yuborish === 'ketdi') setYuborish('')
+      }} className="mx-auto grid max-w-2xl gap-5 text-left sm:grid-cols-2">
       <label className="text-sm font-semibold">
         {f.ism}
         <input name="ism" required autoComplete="name" maxLength={60} className={maydon} />
@@ -86,11 +104,18 @@ export default function Ariza() {
         {f.zakaz}
         <textarea name="zakaz" required rows={4} maxLength={800} placeholder={f.zakazNamuna} className={maydon} />
       </label>
+      {/* Spam-botlar uchun tuzoq: odamga ko'rinmaydi */}
+      <input name="sayt" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="sm:col-span-2">
-        <button type="submit" className="w-full cursor-pointer rounded-full bg-oltin px-8 py-4 font-semibold text-toq transition hover:bg-toq hover:text-krem">
-          {f.yuborish}
+        <button type="submit" disabled={yuborish === 'ketyapti'} className="w-full disabled:opacity-60 cursor-pointer rounded-full bg-oltin px-8 py-4 font-semibold text-toq transition hover:bg-toq hover:text-krem">
+          {yuborish === 'ketyapti' ? f.yuborilmoqda : f.yuborish}
         </button>
         <p className="mt-3 text-sm text-toq/70">{f.izoh}</p>
+        {yuborish === 'ketdi' && (
+          <p role="status" className="mt-3 rounded-3xl bg-toq p-4 text-sm font-semibold text-krem">
+            {f.yuborildi}
+          </p>
+        )}
         {havola && (
           <p role="status" className="mt-3 border border-oltin-toq/40 bg-qum p-4 text-sm">
             {f.tayyor}{' '}
