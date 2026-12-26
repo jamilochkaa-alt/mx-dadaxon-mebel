@@ -5,6 +5,7 @@ export type Til = (typeof tillar)[number]
 
 const uz = {
   meta: 'MX DADAXON MEBEL: 19 yillik tajriba. Buyurtma asosida mebel. Toshkent, Chilonzor.',
+  tajriba: '19 yillik tajriba',
   tilTanlash: 'Tilni tanlash',
   menyu: { yigish: 'O‘zingiz yig‘ing', katalog: 'Katalog', material: 'Materiallar', jarayon: 'Qanday ishlaymiz', boglanish: 'Bog‘lanish' },
   hero: {
@@ -127,6 +128,7 @@ const uz = {
 
 const ru: typeof uz = {
   meta: 'MX DADAXON MEBEL: 19 лет опыта. Мебель на заказ. Ташкент, Чиланзар.',
+  tajriba: '19 лет опыта',
   tilTanlash: 'Выбор языка',
   menyu: { yigish: 'Соберите сами', katalog: 'Каталог', material: 'Материалы', jarayon: 'Как мы работаем', boglanish: 'Контакты' },
   hero: {

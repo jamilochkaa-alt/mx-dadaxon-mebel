@@ -55,7 +55,7 @@ export default function App() {
         <Boglanish />
       </main>
       <footer className="bg-toq pb-36 pt-10 text-center text-sm text-krem/60">
-        © {new Date().getFullYear()} MX DADAXON MEBEL
+        © 2007–{new Date().getFullYear()} MX DADAXON MEBEL · {t.tajriba}
       </footer>
       <Muhr />
     </TilContext>
