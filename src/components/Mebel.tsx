@@ -1,10 +1,10 @@
 import { useId, type ReactNode } from 'react'
-import type { MaterialTuri, Rang, Tur } from '../data/ranglar'
+import type { Rang, Tur } from '../data/ranglar'
 
-type Props = { tur: Tur; eni: number; boyi: number; rang: Rang; material: MaterialTuri; olchamli?: string; className?: string }
+type Props = { tur: Tur; eni: number; boyi: number; rang: Rang; olchamli?: string; className?: string }
 
 // Mebelni haqiqiy nisbatda chizadi: 1 birlik = 1 sm
-export default function Mebel({ tur, eni, boyi, rang, material, olchamli, className }: Props) {
+export default function Mebel({ tur, eni, boyi, rang, olchamli, className }: Props) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   const W = 500
   const pol = 312
@@ -19,9 +19,6 @@ export default function Mebel({ tur, eni, boyi, rang, material, olchamli, classN
     rasm.push(
       <g key={n}>
         <rect x={qx} y={qy} width={w} height={h} fill={fill} className="transition-[fill] duration-500" />
-        {turi === 'fasad' && rang.yogoch && <rect x={qx} y={qy} width={w} height={h} fill={`url(#y${id})`} />}
-        {turi === 'fasad' && material === 'LDSP' && <rect x={qx} y={qy} width={w} height={h} fill={`url(#d${id})`} />}
-        {turi === 'fasad' && material === 'Akril' && <rect x={qx} y={qy} width={w} height={h} fill={`url(#a${id})`} />}
         <rect x={qx} y={qy} width={w} height={h} fill="none" stroke="#00000055" strokeWidth=".9" />
       </g>,
     )
@@ -111,19 +108,6 @@ export default function Mebel({ tur, eni, boyi, rang, material, olchamli, classN
   return (
     <svg viewBox={`0 0 ${W} 350`} aria-hidden="true" className={className}>
       <defs>
-        <pattern id={`y${id}`} width="46" height="120" patternUnits="userSpaceOnUse">
-          <path d="M5 0c4 30-3 70 1 120M13 0c-3 40 4 80 0 120M20 0c6 34 1 48 3 60s-4 40-3 60M29 0c-3 50 3 70 0 120M38 0c4 30-4 90 1 120" fill="none" stroke="#3a1f0c" strokeOpacity=".22" strokeWidth=".9" />
-        </pattern>
-        <pattern id={`d${id}`} width="7" height="7" patternUnits="userSpaceOnUse">
-          <path d="M1 1h1M4 3h1M2 5h1M6 6h1" stroke="#000" strokeOpacity=".13" strokeWidth=".7" />
-        </pattern>
-        <linearGradient id={`a${id}`} x1="0" y1="0" x2="1" y2=".55">
-          <stop offset=".1" stopColor="#fff" stopOpacity="0" />
-          <stop offset=".3" stopColor="#fff" stopOpacity=".55" />
-          <stop offset=".42" stopColor="#fff" stopOpacity=".12" />
-          <stop offset=".5" stopColor="#fff" stopOpacity=".38" />
-          <stop offset=".62" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
         <linearGradient id={`o${id}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#c6d2d3" />
           <stop offset=".45" stopColor="#eef3f2" />

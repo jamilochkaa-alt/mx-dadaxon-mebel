@@ -1,5 +1,6 @@
 import type { Toifa } from '../data/site'
 import { useTil } from '../i18n'
+import { arizaOch } from '../savat'
 import Shkaf from './Shkaf'
 
 export default function Hero({ tanla }: { tanla: (t: Toifa) => void }) {
@@ -19,9 +20,9 @@ export default function Hero({ tanla }: { tanla: (t: Toifa) => void }) {
             <a href="#yigish" className="tugma rounded-full bg-oltin px-8 py-4 font-semibold text-toq hover:bg-krem">
               {t.hero.yigish}
             </a>
-            <a href="#boglanish" className="tugma rounded-full border border-krem/35 px-8 py-4 font-semibold hover:border-oltin hover:text-oltin">
+            <button type="button" onClick={() => arizaOch()} className="tugma cursor-pointer rounded-full border border-krem/35 px-8 py-4 font-semibold hover:border-oltin hover:text-oltin">
               {t.hero.buyurtma}
-            </a>
+            </button>
           </div>
         </div>
       </div>

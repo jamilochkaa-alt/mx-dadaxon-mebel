@@ -1,11 +1,13 @@
 import { mahsulotlar, toifalar, type Toifa } from '../data/site'
 import { useTil } from '../i18n'
+import { arizaOch } from '../savat'
 import Chizma from './Chizma'
 
 const filtrlar = ['Barchasi', ...toifalar] as const
 
 type Filtr = 'Barchasi' | Toifa
 
+// Mebellar birma-bir, tinch ketma-ketlikda chiqadi: hech narsa ustma-ust tushmaydi
 export default function Katalog({ tanlangan, setTanlangan }: { tanlangan: Filtr; setTanlangan: (f: Filtr) => void }) {
   const { til, t } = useTil()
   const royxat = mahsulotlar.filter((m) => tanlangan === 'Barchasi' || m.toifa === tanlangan)
@@ -21,43 +23,49 @@ export default function Katalog({ tanlangan, setTanlangan }: { tanlangan: Filtr;
             type="button"
             aria-pressed={f === tanlangan}
             onClick={() => setTanlangan(f)}
-            className={`-mb-px cursor-pointer border-b-2 py-3 text-sm font-semibold transition ${
-              f === tanlangan ? 'border-oltin-toq text-matn' : 'border-transparent text-matn/60 hover:text-matn'
+            className={`-mb-px min-h-11 cursor-pointer border-b-2 py-3 text-sm font-semibold transition ${
+              f === tanlangan ? 'border-oltin-toq text-matn' : 'border-transparent text-matn/65 hover:text-matn'
             }`}
           >
             {f === 'Barchasi' ? t.barchasi : t.toifa[f]}
           </button>
         ))}
       </div>
-      <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-6 md:gap-x-6 md:gap-y-14">
-        {royxat.map((m, i) => {
-          // To'liq ro'yxatda qatorlar 2 / 3 / 2 bo'lib joylashadi
-          const kichik = tanlangan === 'Barchasi' && i >= 2 && i <= 4
-          return (
-            <article key={m.id} data-ochil style={{ '--kechikish': `${(i % 3) * 120}ms` } as React.CSSProperties} className={`group ${royxat.length % 2 && i === 0 ? 'max-md:col-span-2' : ''} ${kichik ? 'md:col-span-2' : 'md:col-span-3'}`}>
-              <div className={`overflow-hidden rounded-3xl bg-toq ${kichik ? 'aspect-4/5' : 'aspect-4/3'}`}>
-                {m.rasm ? (
-                  <img
-                    src={m.rasm}
-                    alt={m.nomi[til]}
-                    loading="lazy"
-                    style={m.joy ? { objectPosition: m.joy } : undefined}
-                    className="size-full object-cover transition duration-700 ease-out group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="flex size-full items-center justify-center p-6">
-                    <Chizma
-                      toifa={m.toifa}
-                      className="w-full text-oltin transition duration-700 ease-out group-hover:scale-105"
-                    />
-                  </div>
-                )}
-              </div>
-              <h3 className="mt-3 font-display text-xl md:mt-5 md:text-3xl font-semibold">{m.nomi[til]}</h3>
-              <p className="mt-1 text-sm text-matn/70 md:text-base">{m.tavsif[til]}</p>
-            </article>
-          )
-        })}
+      <div className="mt-12 grid gap-y-16 md:mt-16 md:gap-y-20">
+        {royxat.map((m, i) => (
+          <article key={m.id} data-ochil className="grid items-center gap-x-14 gap-y-5 md:grid-cols-12">
+            <div
+              className={`overflow-hidden rounded-3xl bg-toq ${m.tik ? 'aspect-4/5 md:col-span-5' : 'aspect-3/2 md:col-span-7'} ${
+                i % 2 ? 'md:order-2' : ''
+              } ${m.tik && i % 2 ? 'md:col-start-8' : ''}`}
+            >
+              {m.rasm ? (
+                <img
+                  src={m.rasm}
+                  alt={m.nomi[til]}
+                  loading="lazy"
+                  style={m.joy ? { objectPosition: m.joy } : undefined}
+                  className="size-full object-cover"
+                />
+              ) : (
+                <div className="flex size-full items-center justify-center p-6">
+                  <Chizma toifa={m.toifa} className="w-full text-oltin" />
+                </div>
+              )}
+            </div>
+            <div className={m.tik ? 'md:col-span-6' : 'md:col-span-5'}>
+              <h3 className="font-display text-3xl font-semibold md:text-5xl">{m.nomi[til]}</h3>
+              <p className="mt-2 max-w-md text-matn/75 md:mt-4 md:text-lg">{m.tavsif[til]}</p>
+              <button
+                type="button"
+                onClick={(e) => arizaOch({ id: `katalog-${m.id}`, nomi: m.nomi[til], matn: `${t.katalogdan}: ${m.nomi[til]}`, rasm: m.rasm }, e.currentTarget.closest('article')?.firstElementChild)}
+                className="tugma mt-5 min-h-11 cursor-pointer rounded-full border border-matn/25 px-6 text-sm font-semibold hover:border-matn md:mt-7"
+              >
+                {t.katalogTugma}
+              </button>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   )

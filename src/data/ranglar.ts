@@ -1,22 +1,33 @@
 import type { Til } from '../i18n'
 
-// Mebel ranglari: "O'zing yig'" va material ko'rgazmasi shulardan foydalanadi
-export type Rang = { id: string; hex: string; yogoch?: boolean; nomi: Record<Til, string> }
+// Mebel ranglari: "O'zing yig'" va "Ranglar" bo'limi shulardan foydalanadi.
+// Nomlari laminat kataloglaridan (Kronospan, Egger). Yog'och naqshli va oq ranglar ishlatilmaydi
+export type Rang = { id: string; hex: string; nomi: Record<Til, string> }
 
 export const ranglar: Rang[] = [
-  { id: 'oq', hex: '#f1efe9', nomi: { uz: 'Oq', ru: 'Белый' } },
-  { id: 'krem', hex: '#e2d5c0', nomi: { uz: 'Krem', ru: 'Кремовый' } },
-  { id: 'eman', hex: '#c79f6d', yogoch: true, nomi: { uz: 'Eman', ru: 'Дуб' } },
-  { id: 'yongoq', hex: '#7a5238', yogoch: true, nomi: { uz: 'Yong‘oq', ru: 'Орех' } },
-  { id: 'kulrang', hex: '#9a9f9c', nomi: { uz: 'Kulrang', ru: 'Серый' } },
-  { id: 'grafit', hex: '#43484a', nomi: { uz: 'Grafit', ru: 'Графит' } },
+  { id: 'kashemir', hex: '#c9beb0', nomi: { uz: 'Kashemir', ru: 'Кашемир' } },
+  { id: 'krembej', hex: '#e5dac6', nomi: { uz: 'Krem bej', ru: 'Кремовый беж' } },
+  { id: 'qumbej', hex: '#dcc8ac', nomi: { uz: 'Qum bej', ru: 'Песочный' } },
+  { id: 'makiato', hex: '#b9a48e', nomi: { uz: 'Makiato', ru: 'Макиато' } },
+  { id: 'kapuchino', hex: '#a08a73', nomi: { uz: 'Kapuchino', ru: 'Капучино' } },
+  { id: 'latte', hex: '#83715e', nomi: { uz: 'Latte', ru: 'Латте' } },
+  { id: 'taup', hex: '#a39a8e', nomi: { uz: 'Taup', ru: 'Тауп' } },
+  { id: 'shalfey', hex: '#a0a68f', nomi: { uz: 'Shalfey', ru: 'Шалфей' } },
+  { id: 'dudli', hex: '#65715b', nomi: { uz: 'Dudli yashil', ru: 'Дымчато-зелёный' } },
+  { id: 'shokolad', hex: '#4c3b33', nomi: { uz: 'To‘q shokolad', ru: 'Тёмный шоколад' } },
+  { id: 'antratsit', hex: '#464748', nomi: { uz: 'Antratsit', ru: 'Антрацит' } },
   { id: 'qora', hex: '#1e1d1c', nomi: { uz: 'Qora', ru: 'Чёрный' } },
-  { id: 'zaytun', hex: '#66735c', nomi: { uz: 'Zaytun', ru: 'Оливковый' } },
-  { id: 'kok', hex: '#4a6780', nomi: { uz: 'Ko‘k', ru: 'Синий' } },
 ]
 
-export const materiallar = ['LDSP', 'LMDF', 'Akril'] as const
-export type MaterialTuri = (typeof materiallar)[number]
+// Oshxona uchun tayyor juftliklar: [pastki, tepa]
+export const juftliklar = [
+  ['dudli', 'krembej'],
+  ['kapuchino', 'kashemir'],
+  ['shokolad', 'qumbej'],
+  ['shalfey', 'krembej'],
+  ['antratsit', 'kashemir'],
+  ['latte', 'makiato'],
+].map((j) => j.map((id) => ranglar.find((r) => r.id === id)!))
 
-export const turlar = ['kupe', 'oshxona', 'tv', 'dahliz'] as const
+export const turlar = ['oshxona', 'kupe', 'tv', 'dahliz'] as const
 export type Tur = (typeof turlar)[number]

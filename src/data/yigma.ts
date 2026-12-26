@@ -1,5 +1,5 @@
 import type { Rang } from './ranglar'
-import { ranglar, type MaterialTuri, type Tur } from './ranglar'
+import { ranglar, type Tur } from './ranglar'
 
 // "O'zing yig'" va bosh ekrandagi 3D mebelning hamma sozlamasi
 export type Yigma = {
@@ -8,7 +8,6 @@ export type Yigma = {
   boyi: number
   rang: Rang
   rang2: Rang
-  material: MaterialTuri
   tutqich: 'yashirin' | 'qora' | 'tilla'
   chiroq: boolean
   // kupe
@@ -22,7 +21,7 @@ export type Yigma = {
   shakl: 'togri' | 'burchak'
   yon: number
   penal: boolean
-  tosh: 'oq' | 'qora' | 'yogoch'
+  tosh: 'oq' | 'bej' | 'qora'
   // tv
   ustun: 'ikki' | 'bir' | 'yoq'
   tepa: boolean
@@ -35,7 +34,7 @@ export type Yigma = {
 const rang = (id: string) => ranglar.find((r) => r.id === id)!
 
 const umumiy: Yigma = {
-  tur: 'kupe', eni: 280, boyi: 265, rang: rang('krem'), rang2: rang('krem'), material: 'LMDF', tutqich: 'yashirin', chiroq: true,
+  tur: 'kupe', eni: 280, boyi: 265, rang: rang('krembej'), rang2: rang('krembej'), tutqich: 'yashirin', chiroq: true,
   eshik: 4, eshikTuri: 'oynali', chiziq: true, ichi: 'aralash', profil: 'qora',
   qavat: 2, shakl: 'togri', yon: 180, penal: true, tosh: 'oq',
   ustun: 'ikki', tepa: true, reyka: true, oyna: true, orindiq: true,
@@ -43,9 +42,9 @@ const umumiy: Yigma = {
 
 export const boshlangich: Record<Tur, Yigma> = {
   kupe: { ...umumiy, eni: 260, boyi: 250, eshik: 2, rang: rang('qora') },
-  oshxona: { ...umumiy, tur: 'oshxona', eni: 340, boyi: 270, qavat: 3, rang: rang('zaytun'), rang2: rang('krem') },
-  tv: { ...umumiy, tur: 'tv', eni: 360, boyi: 260, rang: rang('krem'), rang2: rang('yongoq') },
-  dahliz: { ...umumiy, tur: 'dahliz', eni: 220, boyi: 260, rang: rang('kulrang'), rang2: rang('eman') },
+  oshxona: { ...umumiy, tur: 'oshxona', eni: 340, boyi: 270, qavat: 3, rang: rang('dudli'), rang2: rang('krembej') },
+  tv: { ...umumiy, tur: 'tv', eni: 360, boyi: 260, rang: rang('kashemir'), rang2: rang('latte') },
+  dahliz: { ...umumiy, tur: 'dahliz', eni: 220, boyi: 260, rang: rang('makiato'), rang2: rang('latte') },
 }
 
 export const boshKupe: Yigma = { ...umumiy, eni: 260, boyi: 236, eshik: 2, rang: rang('qora') }

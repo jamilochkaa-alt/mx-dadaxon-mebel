@@ -21,8 +21,7 @@ export async function POST(request: Request): Promise<Response> {
   const ism = olish('ism', 60)
   const tel = olish('tel', 30)
   const manzil = olish('manzil', 150)
-  const xarita = olish('xarita', 100)
-  const zakaz = olish('zakaz', 1500)
+  const zakaz = olish('zakaz', 3000)
   const raqamlar = tel.replace(/\D/g, '').length
   if (!ism || !manzil || !zakaz || raqamlar < 9 || raqamlar > 15) return javob(400)
 
@@ -36,11 +35,8 @@ export async function POST(request: Request): Promise<Response> {
     `Ism: ${ism}`,
     `Telefon: ${tel}`,
     `Manzil: ${manzil}`,
-    xarita.startsWith('https://maps.google.com/') && `Xaritada: ${xarita}`,
     `Kerak: ${zakaz}`,
-  ]
-    .filter(Boolean)
-    .join('\n')
+  ].join('\n')
 
   try {
     const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {

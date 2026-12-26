@@ -3,6 +3,7 @@ import type { Til } from '../i18n'
 
 export const kontakt = {
   telefon: '+998 97 738 88 66',
+  tel: 'tel:+998977388866',
   telegram: 'https://t.me/mx_dadaxon_mebel',
   instagram: 'https://instagram.com/mx_dadaxon_mebel',
 }
@@ -17,6 +18,7 @@ export type Mahsulot = {
   nomi: Record<Til, string>
   tavsif: Record<Til, string>
   rasm?: string // public/rasmlar/ ichiga rasm qo'yib: 'rasmlar/oshxona-1.jpg'
+  tik?: boolean // telefonda tik olingan surat (4:5), qolganlari yotiq (3:2)
   joy?: string // rasm kesilganda qaysi qismi ko'rinishi: '50% 30%' (x y)
 }
 
@@ -35,31 +37,27 @@ export const videolar: { src: string; poster: string; nomi: Record<Til, string>;
   },
 ]
 
-// Tartib muhim: 3-, 4-, 5-o'rindagi kartalar tik (4:5), qolganlari yotiq (4:3).
-// Telefondan olingan tik rasmlar 3–5-o'ringa qo'yiladi.
+// "Oldin va keyin": uchala surat bir xil burchakdan. ichi — eshigi ochiq holati (bo'lsa).
+// oldin suratlari haqiqiy "keyin" kadridan tiklangan, saytda shunday deb yozilgan.
+export const juftlar: { oldin: string; keyin: string; ichi?: string; nomi: Record<Til, string> }[] = [
+  {
+    oldin: 'rasmlar/shkaf-oldin.webp',
+    keyin: 'rasmlar/shkaf-keyin.webp',
+    ichi: 'rasmlar/shkaf-ochiq.webp',
+    nomi: { uz: 'Yotoqxona shkafi', ru: 'Шкаф в спальне' },
+  },
+  {
+    oldin: 'rasmlar/dahliz-oldin.webp',
+    keyin: 'rasmlar/dahliz-keyin.webp',
+    nomi: { uz: 'Dahliz', ru: 'Прихожая' },
+  },
+]
+
+// Katalogda shu tartibda, birma-bir chiqadi: avval o'zimizning ishlarimiz, keyin namunalar.
 export const mahsulotlar: Mahsulot[] = [
   {
-    id: 1,
-    rasm: 'rasmlar/oshxona.jpg',
-    toifa: 'Oshxona',
-    nomi: { uz: 'Oshxona mebeli', ru: 'Кухонная мебель' },
-    tavsif: {
-      uz: 'O‘lchamingizga mos shkaf va javonlar.',
-      ru: 'Шкафы и полки по вашим размерам.',
-    },
-  },
-  {
-    id: 4,
-    rasm: 'rasmlar/tv-tumba.jpg',
-    toifa: 'Mehmonxona',
-    nomi: { uz: 'TV tumba va javonlar', ru: 'ТВ-тумба и полки' },
-    tavsif: {
-      uz: 'Mehmonxona devori uchun yaxlit yechim.',
-      ru: 'Цельное решение для стены в гостиной.',
-    },
-  },
-  {
     id: 3,
+    tik: true,
     rasm: 'rasmlar/shkaf-video.jpg',
     toifa: 'Yotoqxona',
     nomi: { uz: 'Shkaf', ru: 'Шкаф' },
@@ -70,6 +68,8 @@ export const mahsulotlar: Mahsulot[] = [
   },
   {
     id: 2,
+    tik: true,
+    joy: '50% 45%',
     rasm: 'rasmlar/yotoqxona-video.jpg',
     toifa: 'Yotoqxona',
     nomi: { uz: 'Yotoqxona to‘plami', ru: 'Спальный гарнитур' },
@@ -80,12 +80,35 @@ export const mahsulotlar: Mahsulot[] = [
   },
   {
     id: 6,
+    tik: true,
     rasm: 'rasmlar/dahliz-video.jpg',
     toifa: 'Dahliz',
     nomi: { uz: 'Dahliz mebeli', ru: 'Мебель для прихожей' },
     tavsif: {
       uz: 'Kiyim ilgich, poyabzal javoni va shkaf.',
       ru: 'Вешалка, обувница и шкаф.',
+    },
+  },
+  {
+    id: 4,
+    tik: true,
+    joy: '50% 78%',
+    rasm: 'rasmlar/tv-video.jpg',
+    toifa: 'Mehmonxona',
+    nomi: { uz: 'Osma TV tumba', ru: 'Подвесная ТВ-тумба' },
+    tavsif: {
+      uz: 'Devorga osilgan, tortmali TV tumba.',
+      ru: 'Подвесная ТВ-тумба с ящиками.',
+    },
+  },
+  {
+    id: 1,
+    rasm: 'rasmlar/oshxona.jpg',
+    toifa: 'Oshxona',
+    nomi: { uz: 'Oshxona mebeli', ru: 'Кухонная мебель' },
+    tavsif: {
+      uz: 'O‘lchamingizga mos shkaf va javonlar.',
+      ru: 'Шкафы и полки по вашим размерам.',
     },
   },
   {

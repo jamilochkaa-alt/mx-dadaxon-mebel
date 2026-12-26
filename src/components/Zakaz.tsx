@@ -1,4 +1,5 @@
 import { useTil } from '../i18n'
+import { arizaOch } from '../savat'
 
 export default function Zakaz() {
   const { t } = useTil()
@@ -9,9 +10,9 @@ export default function Zakaz() {
           <h2 className="font-display text-4xl font-semibold md:text-5xl">{t.zakaz.sarlavha}</h2>
           <p className="mt-4 text-lg leading-relaxed text-matn/75">{t.zakaz.matn}</p>
         </div>
-        <a href="#boglanish" className="tugma shrink-0 rounded-full bg-toq px-8 py-4 font-semibold text-krem hover:bg-oltin hover:text-toq dark:bg-oltin dark:text-toq dark:hover:bg-krem">
+        <button type="button" onClick={() => arizaOch()} className="tugma shrink-0 cursor-pointer rounded-full bg-toq px-8 py-4 font-semibold text-krem hover:bg-oltin hover:text-toq dark:bg-oltin dark:text-toq dark:hover:bg-krem">
           {t.zakaz.tugma}
-        </a>
+        </button>
       </div>
     </section>
   )

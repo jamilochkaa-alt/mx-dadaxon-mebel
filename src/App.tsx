@@ -9,7 +9,7 @@ import Material from './components/Material'
 import Muhr from './components/Muhr'
 import OldinKeyin from './components/OldinKeyin'
 import RangTanlash from './components/RangTanlash'
-import Sayr from './components/Sayr'
+import OldinKeyinB from './components/OldinKeyinB'
 import Yigish from './components/Yigish'
 import Zakaz from './components/Zakaz'
 import { useOchilish } from './ochilish'
@@ -22,7 +22,7 @@ export default function App() {
   const t = matnlar[til]
   useOchilish()
 
-  // Shkaf yoki sayrdan xona tanlansa, katalog o'sha bo'limda ochiladi
+  // Shkafdan xona tanlansa, katalog o'sha bo'limda ochiladi
   const tanla = useCallback((x: Toifa) => {
     setToifa(x)
     document.getElementById('katalog')?.scrollIntoView()
@@ -46,7 +46,7 @@ export default function App() {
         <Hero tanla={tanla} />
         <Yigish />
         <OldinKeyin />
-        <Sayr tanla={tanla} />
+        {import.meta.env.DEV && <OldinKeyinB />}
         <Katalog tanlangan={toifa} setTanlangan={setToifa} />
         <Ishlar />
         <Zakaz />

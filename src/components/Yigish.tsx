@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { materiallar, turlar, type Rang, type Tur } from '../data/ranglar'
+import { useRef, useState, type ReactNode } from 'react'
+import { turlar, type Rang, type Tur } from '../data/ranglar'
+import { yigmaSurat } from '../data/tel'
 import { boshlangich, chegara, moslab, type Yigma } from '../data/yigma'
 import { useTil } from '../i18n'
+import { arizaOch } from '../savat'
 import type { Holat } from '../uch/sahna'
-import { Ranglar, Tugmalar } from './Tanlov'
+import { Juftliklar, Ranglar, Tugmalar } from './Tanlov'
 import Uch from './Uch'
 
 type Kalit = 'eshikTuri' | 'ichi' | 'profil' | 'shakl' | 'tosh' | 'ustun' | 'tutqich'
@@ -14,7 +16,7 @@ const royxat: { [K in Kalit]: readonly Yigma[K][] } = {
   ichi: ['aralash', 'kiyim', 'javon'],
   profil: ['qora', 'tilla', 'kumush'],
   shakl: ['togri', 'burchak'],
-  tosh: ['oq', 'qora', 'yogoch'],
+  tosh: ['oq', 'bej', 'qora'],
   ustun: ['ikki', 'bir', 'yoq'],
   tutqich: ['yashirin', 'qora', 'tilla'],
 }
@@ -44,8 +46,11 @@ export default function Yigish() {
   const { t, til } = useTil()
   const k = t.yigish
   const [hamma, setHamma] = useState(boshlangich)
-  const [tur, setTur] = useState<Tur>('kupe')
-  const [holat, setHolat] = useState<Holat>('yopiq')
+  const [tur, setTur] = useState<Tur>('oshxona')
+  const [[holat, turtki], qoyHolat] = useState<[Holat, number]>(['yopiq', 0])
+  const setHolat = (h: Holat) => qoyHolat(([, n]) => [h, n + 1])
+  const tanlangan = (h: Holat) => h === (holat === 'ong' ? 'ochiq' : holat)
+  const surat = useRef<(() => string | undefined) | null>(null)
   const y = hamma[tur]
   const c = chegara(y)
   const s = tanlovlar[tur]
@@ -54,13 +59,7 @@ export default function Yigish() {
     setHamma((h) => ({ ...h, [tur]: moslab({ ...h[tur], ...o }) }))
     if (tur === 'kupe' && !('eni' in o || 'boyi' in o)) setHolat('ichi' in o || 'chiroq' in o ? 'eshiksiz' : 'yopiq')
   }
-  // Tanlovlar ustida dumaloq belgi tugmalarni yopmasin
   const joy = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const kuzat = new IntersectionObserver(([e]) => document.documentElement.toggleAttribute('data-yigish', e.isIntersecting), { rootMargin: '-55% 0px -5% 0px' })
-    kuzat.observe(joy.current!)
-    return () => kuzat.disconnect()
-  }, [])
   const rangNom = { kupe: [k.rang, ''], oshxona: [k.pastRang, k.tepaRang], tv: [k.rang, k.panelRang], dahliz: [k.rang, k.panelRang] }[tur]
 
   const satrlar = [
@@ -74,11 +73,10 @@ export default function Yigish() {
     ...s.kalit.map((x) => `${k.nomlar[x]}: ${(k[x] as Record<string, string>)[y[x]]}`),
     `${rangNom[0]}: ${y.rang.nomi[til]}`,
     s.ikkiRang && `${rangNom[1]}: ${y.rang2.nomi[til]}`,
-    `${k.material}: ${k.materiallar[y.material]}`,
     ...s.haYoq.map((x) => `${k.haYoq[x]}: ${y[x] ? k.bor : k.yoq}`),
   ].filter(Boolean)
-  // tanlov ariza formasiga tushadi, u yerdan Telegram botga ketadi
-  const yubor = () => window.dispatchEvent(new CustomEvent('zakaz', { detail: satrlar.join('\n') }))
+  // tanlov MX dumalog'idagi arizaga uchib kiradi, u yerdan Telegram botga ketadi
+  const yubor = () => arizaOch({ id: `yigma-${tur}`, nomi: `${k.turlar[tur]}, ${y.eni} × ${y.boyi} ${k.sm}`, matn: satrlar.join('\n'), rasm: surat.current?.() }, joy.current?.previousElementSibling)
 
   const surgich = (nom: string, [kichik, katta]: [number, number], qiymat: number, qoy: (n: number) => void, izoh?: string) => (
     <label className="block">
@@ -114,28 +112,23 @@ export default function Yigish() {
           tanlangan={tur}
           tanla={(x) => {
             setTur(x)
-            setHolat('yopiq')
+            qoyHolat(['yopiq', 0])
           }}
           nom={(x) => k.turlar[x]}
         />
       </div>
       <div className="mt-5 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
-        <div className="sticky top-[5.6rem] z-5 -mx-5 self-start bg-fon pb-3 lg:top-24 lg:mx-0 lg:pb-0">
-          <Uch y={y} holat={holat} nom={k.turlar[tur]} className="aspect-[1/0.82] max-h-[40svh] w-full lg:aspect-[1/0.86] lg:max-h-none lg:rounded-3xl" />
-          <div className="pointer-events-none absolute inset-x-4 bottom-6 flex flex-wrap items-end justify-between gap-2 lg:bottom-4">
-            <span className="rounded-full bg-black/60 px-3 py-1.5 text-sm font-semibold text-white">{k.aylantir}</span>
-            {tur === 'kupe' && (
-              <span className="pointer-events-auto flex overflow-hidden rounded-full bg-white text-sm font-semibold shadow-lg">
-                {(['yopiq', 'ochiq', 'eshiksiz'] as const).map((h) => (
-                  <button key={h} type="button" aria-pressed={holat === h} onClick={() => setHolat(h)} className={`min-h-10 cursor-pointer px-3.5 ${holat === h ? 'bg-toq text-krem' : 'text-black'}`}>
-                    {k.holat[h]}
-                  </button>
-                ))}
-              </span>
-            )}
-          </div>
+        <div className="sticky top-[7.9rem] z-5 -mx-5 self-start bg-fon pb-3 lg:top-24 lg:mx-0 lg:pb-0">
+          <Uch y={y} holat={holat} turtki={turtki} surat={surat} korsat="qol" tel={yigmaSurat[tur]} kerak={y !== boshlangich[tur] || turtki > 0} kutish={tur === 'oshxona' ? 'rasmlar/oshxona-3d.jpg' : undefined} ozgardi={(h) => qoyHolat(([, n]) => [h, n])} nom={k.turlar[tur]} className="aspect-[1/0.82] max-h-[40svh] w-full lg:aspect-[1/0.86] lg:max-h-none lg:rounded-3xl" />
         </div>
-        <div ref={joy} className="grid content-start gap-7">
+        <div ref={joy} data-joy-ber className="grid content-start gap-7">
+          <div className="flex overflow-hidden rounded-full border border-matn/20 text-sm font-semibold lg:justify-self-start">
+            {(tur === 'kupe' ? (['yopiq', 'ochiq', 'eshiksiz'] as const) : (['yopiq', 'ochiq'] as const)).map((h) => (
+              <button key={h} type="button" aria-pressed={tanlangan(h)} onClick={() => setHolat(h)} className={`min-h-11 grow cursor-pointer px-6 ${tanlangan(h) ? 'bg-toq text-krem' : 'hover:bg-matn/8'}`}>
+                {k.holat[h]}
+              </button>
+            ))}
+          </div>
           {tur === 'oshxona' && (
             <Qism nom={k.qavat}>
               <Tugmalar royxat={['3', '2']} tanlangan={String(y.qavat)} tanla={(v) => ozgar(v === '3' ? { qavat: 3, boyi: 270 } : { qavat: 2, boyi: 220 })} nom={(v) => k.qavatlar[v as '2' | '3']} />
@@ -150,6 +143,11 @@ export default function Yigish() {
           {surgich(k.boyi, c.boyi, y.boyi, (boyi) => ozgar({ boyi }), y.boyi >= 260 ? k.shiftgacha : undefined)}
           {tur === 'oshxona' && guruh('shakl')}
           {tur === 'oshxona' && y.shakl === 'burchak' && surgich(k.yon, [120, 300], y.yon, (yon) => ozgar({ yon }))}
+          {tur === 'oshxona' && (
+            <Qism nom={k.juftlik}>
+              <Juftliklar past={y.rang} tepa={y.rang2} tanla={(rang, rang2) => ozgar({ rang, rang2 })} />
+            </Qism>
+          )}
           <Qism nom={rangNom[0]} qiymat={y.rang.nomi[til]}>
             <Ranglar rang={y.rang} setRang={(rang: Rang) => ozgar({ rang })} />
           </Qism>
@@ -158,9 +156,6 @@ export default function Yigish() {
               <Ranglar rang={y.rang2} setRang={(rang2: Rang) => ozgar({ rang2 })} />
             </Qism>
           )}
-          <Qism nom={k.material}>
-            <Tugmalar royxat={materiallar} tanlangan={y.material} tanla={(material) => ozgar({ material })} nom={(x) => k.materiallar[x]} />
-          </Qism>
           {s.kalit.filter((x) => x !== 'shakl').map(guruh)}
           <div className="border-t border-matn/15">
             {s.haYoq.map((x) => (
