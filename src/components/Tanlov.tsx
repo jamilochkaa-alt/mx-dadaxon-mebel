@@ -14,7 +14,7 @@ export function Ranglar({ rang, setRang }: { rang: Rang; setRang: (r: Rang) => v
           title={r.nomi[til]}
           onClick={() => setRang(r)}
           style={{ background: r.hex }}
-          className={`size-12 cursor-pointer rounded-xl border border-black/20 transition ${r.id === rang.id ? 'ring-3 ring-oltin-toq ring-offset-3 ring-offset-fon' : 'hover:scale-105'}`}
+          className={`size-12 cursor-pointer rounded-xl border border-matn/25 transition ${r.id === rang.id ? 'ring-3 ring-oltin-toq ring-offset-3 ring-offset-fon' : 'hover:scale-105'}`}
         />
       ))}
     </div>
