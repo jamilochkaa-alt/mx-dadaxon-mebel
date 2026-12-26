@@ -30,6 +30,15 @@
   color-scheme: dark;
 }
 
+/* Ikkinchi rang varianti: to'q yong'oq, iliq oq, asal rang */
+html[data-rang='yongoq'] {
+  --color-krem: #f6f4f0;
+  --color-qum: #e6dfd6;
+  --color-oltin: #f0b04a;
+  --color-oltin-toq: #8a4f0c;
+  --color-toq: #33211a;
+}
+
 html {
   scroll-behavior: smooth;
   scrollbar-color: var(--color-oltin-toq) var(--color-toq);
@@ -111,12 +120,6 @@ section {
   outline-offset: 3px;
 }
 
-/* Bosh ekrandagi chizma bir marta chiziladi */
-.chizma-jonli * {
-  stroke-dasharray: 1;
-  animation: chiz 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
 .muhr-aylana {
   animation: aylan 18s linear infinite;
 }
@@ -127,7 +130,151 @@ section {
   }
 }
 
-@keyframes chiz {
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  /* Muhr va ustaxona sahnalari atayin to'xtatilmaydi: quvvat tejash rejimida ham jonli tursin */
+}
+
+/* ---- Kupe ochilgach chiqadigan xonalar ---- */
+.xonalar {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.6s 0.5s ease,
+    opacity 0.6s 0.6s;
+}
+.xonalar-ochiq {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.menyu {
+  scrollbar-width: none;
+}
+
+/* ---- Surgichlar ---- */
+.surgich {
+  width: 100%;
+  height: 44px;
+  cursor: pointer;
+  accent-color: var(--color-oltin-toq);
+}
+.solishtir input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.solishtir:has(input:focus-visible) {
+  outline: 3px solid var(--color-oltin-toq);
+  outline-offset: 3px;
+}
+
+/* Ha/yo'q kaliti */
+.kalit {
+  appearance: none;
+  flex: none;
+  width: 54px;
+  height: 32px;
+  padding: 3px;
+  border-radius: 99px;
+  background: #0003;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.kalit::before {
+  content: '';
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px #0005;
+  transition: transform 0.2s;
+}
+.kalit:checked {
+  background: var(--color-toq);
+}
+.kalit:checked::before {
+  transform: translateX(22px);
+}
+
+/* ---- Uy bo'ylab sayr ---- */
+.xona {
+  top: 5.6rem;
+  height: calc(100svh - 5.6rem);
+  max-height: 60rem;
+  border-radius: 1.75rem 1.75rem 0 0;
+}
+@media (min-width: 48rem) {
+  .xona {
+    top: 3.9rem;
+    height: calc(100svh - 3.9rem);
+  }
+}
+
+/* ---- Ustaxona ---- */
+.u-xabar {
+  animation: u-chiq 0.5s 0.2s both;
+}
+.u-2 {
+  animation-delay: 1.1s;
+}
+.u-3 {
+  animation-delay: 2s;
+}
+.u-chizma path {
+  stroke-dasharray: 1;
+  animation: u-chiz 1.8s 1.2s both;
+}
+.u-ruletka {
+  transform-origin: 150px 0;
+  animation: u-uzay 1.2s both;
+}
+.u-ruletka-uy {
+  animation: u-uy 1.2s both;
+}
+.u-taxta {
+  animation: u-sur 3s linear infinite alternate;
+}
+.u-arra {
+  transform-origin: 372px 230px;
+  animation: aylan 0.7s linear infinite;
+}
+.u-qirindi {
+  transform-box: fill-box;
+  animation: u-uch 1.3s ease-out infinite;
+}
+.u-qism {
+  animation: u-kel 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.u-chap {
+  --kx: -260px;
+}
+.u-ong {
+  --kx: 260px;
+}
+.u-tepa {
+  --ky: -200px;
+}
+.u-past {
+  --ky: 160px;
+}
+@keyframes u-chiq {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes u-chiz {
   from {
     stroke-dashoffset: 1;
   }
@@ -155,4 +302,45 @@ section {
   .chizma-jonli * {
     animation: none;
   }
+}
+
+@keyframes u-uzay {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes u-uy {
+  from {
+    transform: translateX(-300px);
+  }
+}
+@keyframes u-sur {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(30px);
+  }
+}
+@keyframes u-uch {
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(200deg);
+    opacity: 0;
+  }
+}
+@keyframes u-kel {
+  from {
+    transform: translate(var(--kx, 0), var(--ky, 0));
+    opacity: 0;
+  }
+}
+
+/* "O'zing yig'" tugmalari ustida belgi chetga chiqadi */
+.muhr-joy {
+  transition: transform 0.35s ease, opacity 0.35s;
+}
+html[data-yigish] .muhr-joy {
+  transform: translateX(130%);
+  opacity: 0;
+  pointer-events: none;
 }

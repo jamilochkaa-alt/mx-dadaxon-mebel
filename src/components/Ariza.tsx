@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from 'react'
-import { kontakt } from '../data/site'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTil } from '../i18n'
+import { telegramHavola } from '../telegram'
 
 const maydon = 'mt-2 w-full rounded-3xl border border-matn/25 bg-yuza px-4 py-3 outline-none transition focus:border-oltin-toq'
 
@@ -11,6 +11,19 @@ export default function Ariza() {
   const [holat, setHolat] = useState<'' | 'qidirilmoqda' | 'xato'>('')
   const [havola, setHavola] = useState('')
   const [yuborish, setYuborish] = useState<'' | 'ketyapti' | 'ketdi'>('')
+
+  // "O'zing yig'" bo'limidagi tanlov shu formaga tushadi
+  const zakazMaydon = useRef<HTMLTextAreaElement>(null)
+  useEffect(() => {
+    const ol = (e: Event) => {
+      const m = zakazMaydon.current
+      if (!m) return
+      m.value = (e as CustomEvent<string>).detail
+      document.getElementById('boglanish')?.scrollIntoView()
+    }
+    window.addEventListener('zakaz', ol)
+    return () => window.removeEventListener('zakaz', ol)
+  }, [])
 
   function joylashuvniOl() {
     if (!navigator.geolocation) return setHolat('xato')
@@ -54,7 +67,7 @@ export default function Ariza() {
       setYuborish('ketdi')
     } catch {
       // Zaxira yo'l: ariza mijozning Telegramida tayyor xabar bo'lib ochiladi
-      setHavola(`https://t.me/+${kontakt.telefon.replace(/\D/g, '')}?text=${encodeURIComponent(matn)}`)
+      setHavola(telegramHavola(matn))
       setYuborish('')
     }
   }
@@ -102,7 +115,7 @@ export default function Ariza() {
       </div>
       <label className="text-sm font-semibold sm:col-span-2">
         {f.zakaz}
-        <textarea name="zakaz" required rows={4} maxLength={800} placeholder={f.zakazNamuna} className={maydon} />
+        <textarea ref={zakazMaydon} name="zakaz" required rows={4} maxLength={1500} placeholder={f.zakazNamuna} className={maydon} />
       </label>
       {/* Spam-botlar uchun tuzoq: odamga ko'rinmaydi */}
       <input name="sayt" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />

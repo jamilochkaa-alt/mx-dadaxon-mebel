@@ -22,7 +22,7 @@ export async function POST(request: Request): Promise<Response> {
   const tel = olish('tel', 30)
   const manzil = olish('manzil', 150)
   const xarita = olish('xarita', 100)
-  const zakaz = olish('zakaz', 800)
+  const zakaz = olish('zakaz', 1500)
   const raqamlar = tel.replace(/\D/g, '').length
   if (!ism || !manzil || !zakaz || raqamlar < 9 || raqamlar > 15) return javob(400)
 

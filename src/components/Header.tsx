@@ -5,8 +5,9 @@ import TemaTugma from './TemaTugma'
 export default function Header() {
   const { til, setTil, t } = useTil()
   const havolalar = [
+    { href: '#yigish', nom: t.menyu.yigish },
     { href: '#katalog', nom: t.menyu.katalog },
-    { href: '#buyurtma', nom: t.menyu.buyurtma },
+    { href: '#material', nom: t.menyu.material },
     { href: '#jarayon', nom: t.menyu.jarayon },
     { href: '#boglanish', nom: t.menyu.boglanish },
   ]
@@ -40,9 +41,9 @@ export default function Header() {
           ))}
         </div>
         </div>
-        <nav className="flex w-full flex-wrap gap-x-4 gap-y-1 text-sm md:gap-x-5 md:ml-auto md:w-auto">
+        <nav className="menyu -mx-5 flex w-[calc(100%+2.5rem)] gap-x-5 overflow-x-auto px-5 text-sm whitespace-nowrap md:mx-0 md:px-0 md:gap-x-5 md:ml-auto md:w-auto">
           {havolalar.map((h) => (
-            <a key={h.href} href={h.href} className="havola pb-0.5 hover:text-oltin">
+            <a key={h.href} href={h.href} className="havola py-1.5 hover:text-oltin">
               {h.nom}
             </a>
           ))}

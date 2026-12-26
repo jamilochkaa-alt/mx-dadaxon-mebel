@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Boglanish from './components/Boglanish'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -7,14 +7,26 @@ import Jarayon from './components/Jarayon'
 import Katalog from './components/Katalog'
 import Material from './components/Material'
 import Muhr from './components/Muhr'
+import OldinKeyin from './components/OldinKeyin'
+import RangTanlash from './components/RangTanlash'
+import Sayr from './components/Sayr'
+import Yigish from './components/Yigish'
 import Zakaz from './components/Zakaz'
 import { useOchilish } from './ochilish'
 import { boshlangichTil, matnlar, TilContext } from './i18n'
+import type { Toifa } from './data/site'
 
 export default function App() {
   const [til, setTil] = useState(boshlangichTil)
+  const [toifa, setToifa] = useState<'Barchasi' | Toifa>('Barchasi')
   const t = matnlar[til]
   useOchilish()
+
+  // Shkaf yoki sayrdan xona tanlansa, katalog o'sha bo'limda ochiladi
+  const tanla = useCallback((x: Toifa) => {
+    setToifa(x)
+    document.getElementById('katalog')?.scrollIntoView()
+  }, [])
 
   useEffect(() => {
     document.documentElement.lang = til
@@ -28,10 +40,14 @@ export default function App() {
 
   return (
     <TilContext value={{ til, setTil }}>
+      {import.meta.env.MODE === 'namuna' && <RangTanlash />}
       <Header />
       <main>
-        <Hero />
-        <Katalog />
+        <Hero tanla={tanla} />
+        <Yigish />
+        <OldinKeyin />
+        <Sayr tanla={tanla} />
+        <Katalog tanlangan={toifa} setTanlangan={setToifa} />
         <Ishlar />
         <Zakaz />
         <Material />
